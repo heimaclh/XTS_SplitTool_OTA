@@ -1,7 +1,7 @@
 {
-  "version": "1.5.6",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.5.6.exe?ref=main",
-  "sha256": "0e89479649cc2e1c0d3078df607a2bfb228dfe83e6ac480c0e318c7d22a1b11c",
-  "notes": "1.5.6：修复 collect 自动识别 xdevice 根目录；无报告时提前明确报错；merge 在缺少 Block/Unavailable 目录时不再失败，并可基于全量底稿生成总报告；修复 Windows 中文日志乱码。",
+  "version": "1.6.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.6.0/XTS_SplitTool_Setup_v1.6.0.exe",
+  "sha256": "99f6016571863736c203401655a45e495bb73e8fda0daa6ed063ae16a902e6b9",
+  "notes": "1.6.0：新增「全量测试」入口，可直接启动 xdevice acts/hats/ssts 全量任务，完成后自动记录并设为首轮报告，免去单独执行 xdevice 全量测试；包含 1.5.6 的 collect/merge 稳定性修复。",
   "mandatory": false
 }
