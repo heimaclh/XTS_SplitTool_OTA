@@ -1,12 +1,10 @@
 {
-  "version": "1.9.1",
-  "url": "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.9.1.exe",
+  "version": "1.10.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.10.0/XTS_SplitTool_Setup_v1.10.0.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.9.1.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.9.1.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.9.1/XTS_SplitTool_Setup_v1.9.1.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.10.0/XTS_SplitTool_Setup_v1.10.0.exe"
   ],
-  "sha256": "fe4d062f329c5f8efd5756e73fe640a50d3814690363e732f040a7aa3b2a127d",
-  "notes": "1.9.1：小型系统测试分类拆分为 ACTS（Linux）与 ACTS（LiteOS-A），分别使用 ACTS（linux）/ ACTS（liteos-a）PCS 表；测试分类选项随系统类型联动；轻量系统保持 ACTS。",
+  "sha256": "c2a463ba0233c754ebff5215f7470d2c8e93e11793b542de8439eccd95981b46",
+  "notes": "1.10.0：新增 OpenHarmony 5.x Release 标准 / 小型 / 轻量系统 PCS 最小集筛选；5.x 标准系统区分无屏（不支持 JS 应用）、无屏（支持 JS 应用）、有屏（支持 JS 应用）、平板、个人电脑 5 种设备形态；小型系统继续按 ACTS（Linux）/ ACTS（LiteOS-A）分别筛选；最小集预览与 Markdown/JSON 文档记录来源工作簿和测试套件列。",
   "mandatory": false
 }
