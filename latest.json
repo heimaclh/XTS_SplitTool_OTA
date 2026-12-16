@@ -1,7 +1,7 @@
 {
-  "version": "1.7.1",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.7.1.exe?ref=main",
-  "sha256": "71598556e59ca38130f2aed20e4651f4e8794dbf0893fa2e6758c65316de0e3e",
-  "notes": "1.7.1：环境检查将「官方启动器」与 xdevice 合并为一项「xdevice / 官方启动器」，保留 run.bat、tools 与 Python 详情；不增加 reports 路径一致性要求，不要求用户改动现有配置。",
+  "version": "1.7.2",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.7.2/XTS_SplitTool_Setup_v1.7.2.exe",
+  "sha256": "e6ce4f78c90c07daa2232d588095f10d70fcceab31e770428aaf72040d98c5a3",
+  "notes": "1.7.2：控制台 XTS 环境卡片增加低饱和状态色：就绪为绿色边框、未就绪为红色边框、检测中为中性；环境检查失败项同步使用柔和红色。",
   "mandatory": false
 }
