@@ -1,12 +1,10 @@
 {
-  "version": "1.8.2",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.8.2.exe?ref=main",
+  "version": "1.9.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.9.0/XTS_SplitTool_Setup_v1.9.0.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.8.2.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.8.2.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.8.2/XTS_SplitTool_Setup_v1.8.2.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.9.0/XTS_SplitTool_Setup_v1.9.0.exe"
   ],
-  "sha256": "650b6faf06dc572d35f447ae2a22ddf2c7ba8b99f3b79071be931547058fe3d0",
-  "notes": "1.8.2：OTA 支持多下载源回退（GitCode / GitHub Pages / GitHub Release）、429 限流自动切换备用线路、断点续传与友好提示；发布脚本支持 --mirror。",
+  "sha256": "0681822dafa5477225e165a7fd8caa11775d6a3ec4b4a1da0dc4c3b12b135c1c",
+  "notes": "1.9.0：新增 OpenHarmony 6.x 小型系统（无屏不支持/支持 ArkTS、有屏、网络摄像头，ACTS Linux+LiteOS-A 并集）与轻量系统（最小系统/穿戴，ACTS）PCS 最小集；设备形态随系统类型切换；删除全量测试页重复的“当前执行任务”框。",
   "mandatory": false
 }
