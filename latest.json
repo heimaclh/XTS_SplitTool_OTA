@@ -1,7 +1,7 @@
 {
-  "version": "1.6.0",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.6.0.exe?ref=main",
-  "sha256": "99f6016571863736c203401655a45e495bb73e8fda0daa6ed063ae16a902e6b9",
-  "notes": "1.6.0：新增「全量测试」入口，可直接启动 xdevice acts/hats/ssts 全量任务，完成后自动记录并设为首轮报告，免去单独执行 xdevice 全量测试；包含 1.5.6 的 collect/merge 稳定性修复。",
+  "version": "1.7.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.7.0/XTS_SplitTool_Setup_v1.7.0.exe",
+  "sha256": "945dcc616e4e6d0d0dd4e83b54cc7ae46f0ec6c2ceac0b8b1abe7d1ad226d2f1",
+  "notes": "1.7.0：新增首次启动 XTS 环境向导（检查官方套件 / xdevice / hdc / 设备 / 路径）；控制台新增环境状态卡；全量测试和执行增加环境门禁；应用不安装/不修改 xdevice，首次由官方 run.bat 初始化。",
   "mandatory": false
 }
