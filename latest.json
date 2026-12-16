@@ -1,7 +1,10 @@
 {
-  "version": "1.8.1",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.8.1.exe?ref=main",
-  "sha256": "77e197cfa742ed8e93b07f8eba7fb9c5623328ea72c360758ef51ffb03817985",
-  "notes": "1.8.1：全量测试页补全测试分类入口：ACTS / DCTS / HATS（以及工作区其他任务）；切换分类即时刷新 PCS 最小集预览；缺少对应 config/<task>.json 时提示并阻止启动。",
+  "version": "1.8.2",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.8.2/XTS_SplitTool_Setup_v1.8.2.exe",
+  "urls": [
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.8.2/XTS_SplitTool_Setup_v1.8.2.exe"
+  ],
+  "sha256": "650b6faf06dc572d35f447ae2a22ddf2c7ba8b99f3b79071be931547058fe3d0",
+  "notes": "1.8.2：OTA 支持多下载源回退（GitCode / GitHub Pages / GitHub Release）、429 限流自动切换备用线路、断点续传与友好提示；发布脚本支持 --mirror。",
   "mandatory": false
 }
