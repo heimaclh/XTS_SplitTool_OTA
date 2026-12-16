@@ -1,12 +1,10 @@
 {
-  "version": "1.9.0",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.9.0.exe?ref=main",
+  "version": "1.9.1",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.9.1/XTS_SplitTool_Setup_v1.9.1.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.9.0.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.9.0.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.9.0/XTS_SplitTool_Setup_v1.9.0.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.9.1/XTS_SplitTool_Setup_v1.9.1.exe"
   ],
-  "sha256": "0681822dafa5477225e165a7fd8caa11775d6a3ec4b4a1da0dc4c3b12b135c1c",
-  "notes": "1.9.0：新增 OpenHarmony 6.x 小型系统（无屏不支持/支持 ArkTS、有屏、网络摄像头，ACTS Linux+LiteOS-A 并集）与轻量系统（最小系统/穿戴，ACTS）PCS 最小集；设备形态随系统类型切换；删除全量测试页重复的“当前执行任务”框。",
+  "sha256": "fe4d062f329c5f8efd5756e73fe640a50d3814690363e732f040a7aa3b2a127d",
+  "notes": "1.9.1：小型系统测试分类拆分为 ACTS（Linux）与 ACTS（LiteOS-A），分别使用 ACTS（linux）/ ACTS（liteos-a）PCS 表；测试分类选项随系统类型联动；轻量系统保持 ACTS。",
   "mandatory": false
 }
