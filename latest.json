@@ -1,12 +1,10 @@
 {
-  "version": "1.15.0",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.15.0.exe?ref=main",
+  "version": "1.16.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.16.0/XTS_SplitTool_Setup_v1.16.0.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.15.0.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.15.0.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.15.0/XTS_SplitTool_Setup_v1.15.0.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.16.0/XTS_SplitTool_Setup_v1.16.0.exe"
   ],
-  "sha256": "7cba86c39fbfefb97256f73075abfd8d8adfe3d89533fd9b051eb90fec1383c1",
-  "notes": "1.15.0：首页新增「首轮报告」卡片，可从 REPORTS 自动识别并切换历史全量报告；路径配置支持浏览与实时校验，修复失效路径误显示就绪。",
+  "sha256": "88072fed8411ce5c2a5f2904782435ee988d0ca23b81916ba2e61bb1648e4df4",
+  "notes": "1.16.0：新增使用方式弹窗（已有首轮报告 / 从零开始），首页布局与一键全流程自适应；修复环境就绪后首页状态卡仍显示红色的问题。",
   "mandatory": false
 }
