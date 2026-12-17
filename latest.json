@@ -1,12 +1,10 @@
 {
-  "version": "1.13.0",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.13.0.exe?ref=main",
+  "version": "1.13.1",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.13.1/XTS_SplitTool_Setup_v1.13.1.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.13.0.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.13.0.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.13.0/XTS_SplitTool_Setup_v1.13.0.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.13.1/XTS_SplitTool_Setup_v1.13.1.exe"
   ],
-  "sha256": "014fb77b0d675a62acb87c1de3c43453907a2e934caea7647c4f0769fc872df1",
-  "notes": "1.13.0：更新流程升级——点击立即更新后自动下载校验、静默安装并自动重新打开控制台，无需手动点击安装向导；更新后首次启动展示「更新好了」和本版更新内容；修复更新后需从桌面手动打开的问题。（从 1.12 及更早版本首次升级时仍需手动完成一次安装，之后自动更新。）",
+  "sha256": "c03ee6a4a6b643e3b9efdced4f1f67b80b00ae7526a29e6d5b773994e6fdaf51",
+  "notes": "1.13.1：更新完成后的「更新好了」说明改为中文内容，优先读取内置中文更新说明；补充 1.9.0～1.13.1 中文更新说明，跨版本升级也能用中文查看本次改动。",
   "mandatory": false
 }
