@@ -1,12 +1,10 @@
 {
-  "version": "1.13.1",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.13.1.exe?ref=main",
+  "version": "1.14.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.14.0/XTS_SplitTool_Setup_v1.14.0.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.13.1.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.13.1.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.13.1/XTS_SplitTool_Setup_v1.13.1.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.14.0/XTS_SplitTool_Setup_v1.14.0.exe"
   ],
-  "sha256": "c03ee6a4a6b643e3b9efdced4f1f67b80b00ae7526a29e6d5b773994e6fdaf51",
-  "notes": "1.13.1：更新完成后的「更新好了」说明改为中文内容，优先读取内置中文更新说明；补充 1.9.0～1.13.1 中文更新说明，跨版本升级也能用中文查看本次改动。",
+  "sha256": "4fac6bdb6c77d1554a3abe9baa9b42b182a8e8b10260dfe13ca61a12fedaeb1b",
+  "notes": "1.14.0：启用全新应用图标「分裂光阑」（深海军蓝底、冷暖双半环与中心菱形），统一应用到程序、安装包、快捷方式、网页图标和控制台侧栏；产品名称统一为 XTS SplitTool。",
   "mandatory": false
 }
