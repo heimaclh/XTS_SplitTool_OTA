@@ -1,12 +1,10 @@
 {
-  "version": "1.16.0",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.16.0.exe?ref=main",
+  "version": "1.17.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.17.0/XTS_SplitTool_Setup_v1.17.0.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.16.0.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.16.0.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.16.0/XTS_SplitTool_Setup_v1.16.0.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.17.0/XTS_SplitTool_Setup_v1.17.0.exe"
   ],
-  "sha256": "88072fed8411ce5c2a5f2904782435ee988d0ca23b81916ba2e61bb1648e4df4",
-  "notes": "1.16.0：新增使用方式弹窗（已有首轮报告 / 从零开始），首页布局与一键全流程自适应；修复环境就绪后首页状态卡仍显示红色的问题。",
+  "sha256": "d98998949ddd71287170723ed97953c9cff51e307f39cb0b4b617c2721aa9d12",
+  "notes": "1.17.0：「已有首轮报告」方式改为只使用用户直接提交的报告文件，移除自动查找和候选推荐入口，保留报告存在性与统计校验。",
   "mandatory": false
 }
