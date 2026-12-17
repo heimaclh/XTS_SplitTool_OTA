@@ -1,12 +1,10 @@
 {
-  "version": "1.12.0",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.12.0.exe?ref=main",
+  "version": "1.13.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.13.0/XTS_SplitTool_Setup_v1.13.0.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.12.0.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.12.0.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.12.0/XTS_SplitTool_Setup_v1.12.0.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.13.0/XTS_SplitTool_Setup_v1.13.0.exe"
   ],
-  "sha256": "773d09025c313024eb289c8d45c1dde47d8d397831b2b1c6604e16d21cb3ca21",
-  "notes": "1.12.0：新增界面风格切换（深海控制台 / 清透浅色 / 纸感极简），选择本地持久化；明确区分 REPORTS 原始报告目录与复测结果根目录，并增加字段标签与处理流程提示。",
+  "sha256": "014fb77b0d675a62acb87c1de3c43453907a2e934caea7647c4f0769fc872df1",
+  "notes": "1.13.0：更新流程升级——点击立即更新后自动下载校验、静默安装并自动重新打开控制台，无需手动点击安装向导；更新后首次启动展示「更新好了」和本版更新内容；修复更新后需从桌面手动打开的问题。（从 1.12 及更早版本首次升级时仍需手动完成一次安装，之后自动更新。）",
   "mandatory": false
 }
