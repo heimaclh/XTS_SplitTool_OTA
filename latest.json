@@ -1,12 +1,10 @@
 {
-  "version": "1.14.0",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.14.0.exe?ref=main",
+  "version": "1.15.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.15.0/XTS_SplitTool_Setup_v1.15.0.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.14.0.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.14.0.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.14.0/XTS_SplitTool_Setup_v1.14.0.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.15.0/XTS_SplitTool_Setup_v1.15.0.exe"
   ],
-  "sha256": "4fac6bdb6c77d1554a3abe9baa9b42b182a8e8b10260dfe13ca61a12fedaeb1b",
-  "notes": "1.14.0：启用全新应用图标「分裂光阑」（深海军蓝底、冷暖双半环与中心菱形），统一应用到程序、安装包、快捷方式、网页图标和控制台侧栏；产品名称统一为 XTS SplitTool。",
+  "sha256": "7cba86c39fbfefb97256f73075abfd8d8adfe3d89533fd9b051eb90fec1383c1",
+  "notes": "1.15.0：首页新增「首轮报告」卡片，可从 REPORTS 自动识别并切换历史全量报告；路径配置支持浏览与实时校验，修复失效路径误显示就绪。",
   "mandatory": false
 }
