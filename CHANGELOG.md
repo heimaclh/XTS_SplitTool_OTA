@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.19.0 - 2026-12-18
+
+### 更新
+
+- 1.19.0：修复 OHJSUnitTest 复测命令错误追加 .* 导致 aa test -s class 匹配 0 个 suite、复测全部空跑的问题；按模块 driver 自动适配：JSUnit 使用精确 class 名，CppTest 保留 Suite.*。
+
 ## 1.18.0 - 2026-12-17
 
 ### 更新
