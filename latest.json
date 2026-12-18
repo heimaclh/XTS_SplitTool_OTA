@@ -1,7 +1,9 @@
 {
   "version": "1.19.1",
-  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.1/XTS_SplitTool_Setup_v1.19.1.exe",
+  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.19.1.exe?ref=main",
   "urls": [
+    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.19.1.exe?ref=main",
+    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.19.1.exe",
     "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.1/XTS_SplitTool_Setup_v1.19.1.exe"
   ],
   "sha256": "ef66f482d88bb4f9c5d67bd15cf8ed9b895358d11c27a5fc47a73255a4730336",
