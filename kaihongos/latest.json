@@ -9,9 +9,9 @@
     "https://raw.githubusercontent.com/heimaclh/XTS_SplitTool_OTA/main/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap",
     "https://heimaclh.github.io/XTS_SplitTool_OTA/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap"
   ],
-  "sha256": "62821242bdc5d2640c70d0231c49f068228a05eaa881e18e48d859eff8d026b2",
-  "size": 1463227,
-  "notes": "KaihongOS 原生合规版 v1.15.0：新增 OTA 在线更新（GitCode 更新源检查、统一 HAP 下载、SHA-256 校验、保存到本机文件）；原生 ArkTS/ArkUI 离线报告工作台（报告库、拆测生成、合并、校验、分析、XLSX/CSV 导出与 20 项 parity 自检）；同一统一 HAP 支持 x86_64 与 ARM64。",
+  "sha256": "745440a9cd2d1b81cfc133ca0f65503bac8d624f0aa808e22b1cd43b4207ec76",
+  "size": 1473727,
+  "notes": "KaihongOS 原生合规版 v1.15.0：深海控制台风格原生 UI（参考原版网页端配色/圆角/柔和边框/卡片阴影）；新增 OTA 在线更新（GitCode 更新源检查、统一 HAP 下载、SHA-256 校验、保存到本机文件）；原生 ArkTS/ArkUI 离线报告工作台（报告库、拆测生成、合并、校验、分析、XLSX/CSV 导出与 20 项 parity 自检）；同一统一 HAP 支持 x86_64 与 ARM64。",
   "mandatory": false,
   "minApiVersion": 23,
   "platforms": [
