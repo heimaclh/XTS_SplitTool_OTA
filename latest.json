@@ -1,0 +1,12 @@
+{
+  "version": "1.19.1",
+  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.19.1.exe?ref=main",
+  "urls": [
+    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.19.1.exe?ref=main",
+    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.19.1.exe",
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.1/XTS_SplitTool_Setup_v1.19.1.exe"
+  ],
+  "sha256": "ef66f482d88bb4f9c5d67bd15cf8ed9b895358d11c27a5fc47a73255a4730336",
+  "notes": "1.19.1：修复复测模块只产生空报告（例如设备暂时离线导致 0 devices found）时，合并报告阶段报 KeyError: 'total' 崩溃、后续总报告合并/校验/分析无法执行的问题；现在空报告会正常生成 0 用例模块合并结果并继续完成流程。",
+  "mandatory": false
+}

@@ -1,0 +1,21 @@
+{
+  "product": "XTS_SplitTool-KaihongOS",
+  "versionName": "1.15.0",
+  "versionCode": 1150001,
+  "publishedAt": "2026-12-22",
+  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap?ref=main",
+  "urls": [
+    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap?ref=main",
+    "https://raw.githubusercontent.com/heimaclh/XTS_SplitTool_OTA/main/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap",
+    "https://heimaclh.github.io/XTS_SplitTool_OTA/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap"
+  ],
+  "sha256": "40c807a6bc52a804a99262450f5a7c3973e5906ed93c5e7487e33c2680c6e6bb",
+  "size": 49952811,
+  "notes": "KaihongOS 原生 ArkUI 1.15.0（build 1150001）：按原版网页重做原生前端（侧栏/深海浅色纸感三主题/首轮使用方式/环境向导/一键全流程/全部流程页面）；首页/环境向导/收集页空报告隔离目录补充目录浏览 PathPicker；全量测试最小集详情补充 PCS 列/测试套件列/来源工作簿/文档目录；收集页结果根表格补充阻塞列与报告时间戳；分析页结果分布环形图/模块问题Top16图表/suite筛选/耗时列；PCS 选项由 /api/pcs/options 动态加载；任务列表步骤进度/开始时间/删除记录；危险操作确认弹窗；拆测剪贴板复制/候选选择/导入 XML；报告浏览每条报告 suites/失败/阻塞统计；OTA What's New 弹窗；应用自主 HDC 验证 HATS 最小集 167 模块/1573 用例（1530 passed / 28 failed / 15 ignored）；双 ABI x86_64+arm64-v8a 统一 HAP；仅 ohos.permission.INTERNET。",
+  "mandatory": false,
+  "minApiVersion": 23,
+  "platforms": [
+    "x86_64",
+    "arm64-v8a"
+  ]
+}
