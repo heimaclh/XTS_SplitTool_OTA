@@ -1,12 +1,10 @@
 {
-  "version": "1.19.1",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.19.1.exe?ref=main",
+  "version": "1.19.2",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.2/XTS_SplitTool_Setup_v1.19.2.exe",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.19.1.exe?ref=main",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.19.1.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.1/XTS_SplitTool_Setup_v1.19.1.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.2/XTS_SplitTool_Setup_v1.19.2.exe"
   ],
-  "sha256": "ef66f482d88bb4f9c5d67bd15cf8ed9b895358d11c27a5fc47a73255a4730336",
-  "notes": "1.19.1：修复复测模块只产生空报告（例如设备暂时离线导致 0 devices found）时，合并报告阶段报 KeyError: 'total' 崩溃、后续总报告合并/校验/分析无法执行的问题；现在空报告会正常生成 0 用例模块合并结果并继续完成流程。",
+  "sha256": "7b68bc4876ea98397ef1c7f4345f41b529b9a27d7d253772489997c0af9e3a50",
+  "notes": "1.19.2：修复双机并行时两台设备同秒启动可能写入同一报告目录导致报错或报告覆盖的问题，改为每台设备独立报告容器与唯一时间戳子目录；并行调度改为按每模块命令数做均衡分配，提升双机利用率。",
   "mandatory": false
 }
