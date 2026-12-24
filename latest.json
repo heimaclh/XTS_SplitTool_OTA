@@ -2,6 +2,8 @@
   "version": "1.19.2",
   "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.2/XTS_SplitTool_Setup_v1.19.2.exe",
   "urls": [
+    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/XTS_SplitTool_Setup_v1.19.2.exe?ref=main",
+    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.19.2.exe",
     "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.2/XTS_SplitTool_Setup_v1.19.2.exe"
   ],
   "sha256": "7b68bc4876ea98397ef1c7f4345f41b529b9a27d7d253772489997c0af9e3a50",
