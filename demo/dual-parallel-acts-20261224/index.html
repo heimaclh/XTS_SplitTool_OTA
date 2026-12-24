@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双机并行 ACTS 实测 · 手机预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef2f7; color: #111827; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid #dbe3ee; padding: 14px 16px; backdrop-filter: blur(8px); }
+  header h1 { margin: 0 0 4px; font-size: 18px; }
+  header p { margin: 0; font-size: 13px; color: #64748b; line-height: 1.5; }
+  .links { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a { display: inline-block; padding: 7px 13px; border-radius: 999px; background: #eef3ff; color: #1f69ff; text-decoration: none; font-size: 13px; font-weight: 600; }
+  main { max-width: 1100px; margin: 0 auto; padding: 14px 10px 40px; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+  .kpi { background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; padding: 9px 12px; }
+  .kpi b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .kpi span { font-size: 12px; color: #64748b; }
+  figure { margin: 0; background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; overflow: hidden; }
+  figure a { display: block; }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 9px 12px; font-size: 12px; color: #64748b; background: #f8fafc; line-height: 1.6; }
+  @media (min-width: 720px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>双机并行 ACTS 实测</h1>
+  <p>从零开始一键全流程 · 2h51m29s 完成 · 7/7 步成功 · 2026-12-24 · v1.19.3</p>
+  <div class="links">
+    <a href="XTS_Dual_Parallel_ACTS_20261224.pdf" target="_blank" rel="noopener">打开 PDF 预览</a>
+    <a href="XTS_Dual_Parallel_ACTS_20261224.pptx">下载单页 PPTX</a>
+  </div>
+</header>
+<main>
+  <div class="kpis">
+    <div class="kpi"><b>382 模块 / 16,500 用例</b><span>初始全量（PCS 最小集）2h37m47s</span></div>
+    <div class="kpi"><b>18 模块 / 18 命令</b><span>双机并行 9+9 · 实际 13m34s</span></div>
+    <div class="kpi"><b>1.57x · 节省 36.5%</b><span>对比单机串行模块耗时 1,281.6s</span></div>
+    <div class="kpi"><b>通过率 97.71%</b><span>16,119 通过 · 316 失败 · 61 阻塞</span></div>
+  </div>
+  <figure>
+    <a href="slide_01.png" target="_blank" rel="noopener"><img src="slide_01.png" alt="双机并行 ACTS 实测结果页"></a>
+    <figcaption>点击图片可查看原图。两台 RK3588（aarch64 / arm64-v8a）实测，任务 ID 64ea4ce336bf，结果根目录 D:\Download\acts_parallel_20261224。</figcaption>
+  </figure>
+</main>
+</body>
+</html>
