@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双机并行 vs 单机对照 ACTS 实测 · 手机预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef2f7; color: #111827; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid #dbe3ee; padding: 14px 16px; backdrop-filter: blur(8px); }
+  header h1 { margin: 0 0 4px; font-size: 18px; }
+  header p { margin: 0; font-size: 13px; color: #64748b; line-height: 1.5; }
+  .links { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a { display: inline-block; padding: 7px 13px; border-radius: 999px; background: #eef3ff; color: #1f69ff; text-decoration: none; font-size: 13px; font-weight: 600; }
+  main { max-width: 1100px; margin: 0 auto; padding: 14px 10px 40px; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+  .kpi { background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; padding: 9px 12px; }
+  .kpi b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .kpi span { font-size: 12px; color: #64748b; line-height: 1.45; }
+  figure { margin: 0; background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; overflow: hidden; }
+  figure a { display: block; }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 9px 12px; font-size: 12px; color: #64748b; background: #f8fafc; line-height: 1.6; }
+  @media (min-width: 720px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>双机并行 vs 单机对照 · ACTS 实测</h1>
+  <p>同镜像 RK3588 / SEHONOS 6.1.0.04 / v1.19.3 · 从零开始无初始报告 · 2026-12-25</p>
+  <div class="links">
+    <a href="XTS_Dual_vs_Single_ACTS_20261225.pdf" target="_blank" rel="noopener">打开 PDF 预览</a>
+    <a href="XTS_Dual_vs_Single_ACTS_20261225.pptx">下载单页 PPTX</a>
+  </div>
+</header>
+<main>
+  <div class="kpis">
+    <div class="kpi"><b>3h06m → 2h51m</b><span>全流程总耗时 · 双机净省 14m30s（-7.8%）</span></div>
+    <div class="kpi"><b>23m19s → 13m34s</b><span>复测阶段 · 省 9m45s（-41.8%）· 1.72x</span></div>
+    <div class="kpi"><b>97.72% ≈ 97.71%</b><span>最终通过率一致 · 总用例均 16,496</span></div>
+    <div class="kpi"><b>差异 ≤ 2 用例</b><span>通过 16,120 vs 16,119 · 失败 317 vs 316</span></div>
+  </div>
+  <figure>
+    <a href="slide_01.png" target="_blank" rel="noopener"><img src="slide_01.png" alt="双机并行 vs 单机 ACTS 实测对照页"></a>
+    <figcaption>点击图片查看原图。单机任务 9d8cb8662aac（D:\Download\acts_single_20261225） vs 双机任务 64ea4ce336bf（D:\Download\acts_parallel_20261224）。</figcaption>
+  </figure>
+</main>
+</body>
+</html>
