@@ -1,11 +1,10 @@
 {
-  "version": "1.19.3",
-  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.3/XTS_SplitTool_Setup_v1.19.3.exe",
+  "version": "1.20.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.0/XTS_SplitTool_Setup_v1.20.0.exe",
   "urls": [
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.19.3.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.19.3/XTS_SplitTool_Setup_v1.19.3.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.0/XTS_SplitTool_Setup_v1.20.0.exe"
   ],
-  "sha256": "9441ab1a57b0d35c3976b33e6a606e7486ef9ad6449955496371381c789bb7ec",
-  "notes": "1.19.3：修复双机并行时两台设备同秒启动导致 single_session_master 主日志同名并互相覆盖的问题，并行隔离模式下主日志追加设备报告容器后缀，每台设备保留独立主日志。",
+  "sha256": "912ea708531f449e9cd6a60d8ade1767f53747087ee75119b1246d69e950e5a9",
+  "notes": "1.20.0：支持「从零开始 + 双设备」全流程，初始全量按 PCS 最小集模块拆分到两台设备并行执行并自动合并完整首轮报告，随后继续拆测与双机并行复测；PCS 最小集不可用时回退单机。首轮完成后顺延 collect since 避免初始分片报告误收；启动前校验两台设备 SN；前端明确显示双机并行状态。",
   "mandatory": false
 }
