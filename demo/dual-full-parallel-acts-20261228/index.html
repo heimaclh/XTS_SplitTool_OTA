@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双机全流程并行 ACTS 提效 · 手机预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef2f7; color: #111827; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid #dbe3ee; padding: 14px 16px; backdrop-filter: blur(8px); }
+  header h1 { margin: 0 0 4px; font-size: 18px; }
+  header p { margin: 0; font-size: 13px; color: #64748b; line-height: 1.5; }
+  .links { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a { display: inline-block; padding: 7px 13px; border-radius: 999px; background: #eef3ff; color: #1f69ff; text-decoration: none; font-size: 13px; font-weight: 600; }
+  main { max-width: 1100px; margin: 0 auto; padding: 14px 10px 40px; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+  .kpi { background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; padding: 9px 12px; }
+  .kpi b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .kpi span { font-size: 12px; color: #64748b; line-height: 1.45; }
+  figure { margin: 0; background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; overflow: hidden; }
+  figure a { display: block; }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 9px 12px; font-size: 12px; color: #64748b; background: #f8fafc; line-height: 1.6; }
+  @media (min-width: 720px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>双机全流程并行 · ACTS 提效页</h1>
+  <p>从零开始 + 双设备：初始全量与复测均双机并行 · 2026-12-28 · v1.20.0（预计口径）</p>
+  <div class="links">
+    <a href="XTS_Dual_Full_Parallel_ACTS_20261228.pdf" target="_blank" rel="noopener">打开 PDF 预览</a>
+    <a href="XTS_Dual_Full_Parallel_ACTS_20261228.pptx">下载单页 PPTX</a>
+  </div>
+</header>
+<main>
+  <div class="kpis">
+    <div class="kpi"><b>2h42m → 1h21m</b><span>初始全量双机并行 · 382 模块 / 16,500 用例 · 预计 2.0x</span></div>
+    <div class="kpi"><b>23m19s → 13m34s</b><span>复测阶段双机并行 · -41.8% · 1.72x</span></div>
+    <div class="kpi"><b>3h06m → 1h35m</b><span>全流程预计 1.96x · 节省约 1h31m（-49%）</span></div>
+    <div class="kpi"><b>16,496 用例</b><span>结果口径保持一致 · 320 有效模块 · verify 5 项</span></div>
+  </div>
+  <figure>
+    <a href="slide_01.png" target="_blank" rel="noopener"><img src="slide_01.png" alt="双机全流程并行 ACTS 提效页"></a>
+    <figcaption>点击图片可查看原图。说明：初始全量为基于同镜像单机实测的预计值；复测阶段为双机实测值；数据口径见页面内说明。</figcaption>
+  </figure>
+</main>
+</body>
+</html>
