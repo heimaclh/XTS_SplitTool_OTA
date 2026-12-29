@@ -1,11 +1,11 @@
 {
-  "version": "1.20.1",
-  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.1/XTS_SplitTool_Setup_v1.20.1.exe",
+  "version": "1.20.2",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.2/XTS_SplitTool_Setup_v1.20.2.exe",
   "urls": [
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.20.1.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.1/XTS_SplitTool_Setup_v1.20.1.exe"
+    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.20.2.exe",
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.2/XTS_SplitTool_Setup_v1.20.2.exe"
   ],
-  "sha256": "63a812665d4d5ba1e13ffa9749363953cba51abc961584d054a52b0590d0ae61",
-  "notes": "1.20.1：修复 xts_verify.py 五项一致性校验失败时仍返回退出码 0 的问题；现在通过返回 0、发现差异返回 1、报告异常返回 2，一键全流程会在校验失败后自动停止，不再继续生成分析结果。",
+  "sha256": "d46a7f6111f35a9244aacb5828da2b1a948e1134849b1f59594b73bf1feec4bb",
+  "notes": "1.20.2：修复 Windows 安装包最低系统版本限制为 Windows 11 导致 Windows 10 提示无法安装的问题，安装包现支持 Windows 10 / Windows 11 x64；同步更新安装和打包说明。",
   "mandatory": false
 }
