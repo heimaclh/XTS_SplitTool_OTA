@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="deep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTS SplitTool · 产品空间 UI 预览</title>
+<style>
+  :root {
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    --bg: #060d17; --bg-1: #0a1524; --bg-2: #0e1b2d; --bg-3: #14243a;
+    --bg-grad: radial-gradient(1100px 540px at 8% -12%, rgba(77,141,255,.13), transparent 62%), radial-gradient(900px 520px at 102% -10%, rgba(34,211,238,.07), transparent 58%), #060d17;
+    --sidebar-bg: linear-gradient(180deg, #091524, #07111e);
+    --sidebar-border: rgba(148,163,184,.13);
+    --card-bg: linear-gradient(180deg, rgba(14,27,45,.94), rgba(10,20,34,.96));
+    --card-border: rgba(148,163,184,.14);
+    --card-head-bg: rgba(255,255,255,.018);
+    --card-shadow: 0 18px 44px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.03);
+    --border: rgba(148,163,184,.12); --border-2: rgba(148,163,184,.22);
+    --fg: #e7eef8; --fg-1: #aab9cc; --fg-2: #7688a0;
+    --accent: #4d8dff; --accent-2: #22d3ee; --green: #3ddc97; --red: #ff6b6b; --yellow: #f5b942; --purple: #b18cff;
+    --nav-hover-bg: rgba(148,163,184,.07); --nav-active-bg: linear-gradient(90deg, rgba(77,141,255,.16), rgba(77,141,255,.03));
+    --nav-active-border: rgba(77,141,255,.22);
+    --title-bar-bg: linear-gradient(180deg, var(--accent), var(--accent-2));
+    --hero-bg: linear-gradient(135deg, rgba(17,40,67,.96), rgba(11,24,41,.98) 60%, rgba(9,35,49,.94));
+    --hero-border: rgba(77,141,255,.3);
+    --hero-head-bg: linear-gradient(90deg, rgba(77,141,255,.12), rgba(34,211,238,.04), transparent);
+    --hero-shadow: 0 26px 70px -34px rgba(77,141,255,.45), inset 0 1px 0 rgba(255,255,255,.04);
+    --input-bg: rgba(5,12,22,.72); --input-border: rgba(148,163,184,.22);
+    --chip-bg: rgba(148,163,184,.08); --chip-border: rgba(148,163,184,.18);
+    --subtle-bg: rgba(12,24,41,.55);
+    --ok-tint: rgba(61,220,151,.1); --ok-line: rgba(61,220,151,.28);
+    --err-tint: rgba(255,107,107,.1); --err-line: rgba(255,107,107,.28);
+    --warn-tint: rgba(245,185,66,.1); --warn-line: rgba(245,185,66,.28);
+    --purple-tint: rgba(177,140,255,.1); --purple-line: rgba(177,140,255,.28);
+    --cyan-tint: rgba(77,214,232,.1); --cyan-line: rgba(77,214,232,.28);
+    --r: 10px; --r-lg: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    color: var(--fg); font: 13px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+    background: var(--bg-grad); background-attachment: fixed;
+  }
+  .mono { font-family: var(--mono); }
+  .dim { color: var(--fg-2); }
+  .app { display: flex; min-height: 100vh; width: 1600px; margin: 0 auto; }
+
+  /* sidebar */
+  .sidebar {
+    width: 250px; flex: 0 0 250px; background: var(--sidebar-bg); border-right: 1px solid var(--sidebar-border);
+    display: flex; flex-direction: column; height: 1020px; position: relative; z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 20px 18px 17px; border-bottom: 1px solid var(--border); }
+  .brand img { width: 38px; height: 38px; border-radius: 11px; display: block; }
+  .brand-title { font-size: 14.5px; font-weight: 650; letter-spacing: -.15px; }
+  .brand-sub { font-size: 9.5px; color: var(--fg-2); margin-top: 1px; letter-spacing: 1.6px; font-family: var(--mono); }
+
+  /* product selector in sidebar */
+  .product-card {
+    margin: 14px 12px 4px; padding: 11px 12px 10px; border-radius: 12px;
+    background: linear-gradient(160deg, rgba(24,52,92,.88), rgba(10,24,43,.94));
+    border: 1px solid rgba(77,141,255,.32);
+    box-shadow: 0 12px 26px -20px rgba(77,141,255,.9), inset 0 1px 0 rgba(255,255,255,.05);
+    position: relative; cursor: pointer;
+  }
+  .pc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .pc-label { font-size: 9.5px; font-weight: 700; color: var(--accent); letter-spacing: 1.3px; text-transform: uppercase; }
+  .pc-code { font-family: var(--mono); font-size: 8.5px; color: var(--fg-2); letter-spacing: 1px; }
+  .pc-current { display: flex; align-items: center; gap: 9px; }
+  .pc-icon {
+    width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: 0 0 32px;
+    background: linear-gradient(135deg, rgba(77,141,255,.24), rgba(34,211,238,.14));
+    border: 1px solid rgba(77,141,255,.35); color: #9cc2ff; font-size: 15px;
+  }
+  .pc-id { font-family: var(--mono); font-size: 13px; font-weight: 700; color: #fff; line-height: 1.35; }
+  .pc-id .caret { font-size: 9px; color: var(--fg-2); margin-left: 3px; }
+  .pc-name { font-size: 10.5px; color: var(--fg-1); margin-top: 1px; }
+  .pc-meta { display: flex; align-items: center; gap: 5px; margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,.13); font-size: 9.5px; color: var(--fg-1); }
+  .online-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px rgba(61,220,151,.65); display: inline-block; }
+  .pc-sep { color: var(--fg-2); }
+  .pc-tag { margin-left: auto; font-size: 8.5px; padding: 1px 6px; border-radius: 999px; color: var(--green); background: var(--ok-tint); border: 1px solid var(--ok-line); font-weight: 600; }
+
+  .nav { padding: 4px 10px 8px; flex: 1; }
+  .nav-group-label { font-size: 9.5px; letter-spacing: 1.3px; color: var(--fg-2); padding: 12px 11px 4px; font-weight: 600; text-transform: uppercase; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 7px 11px; border-radius: 9px; color: var(--fg-1); font-size: 12.5px; border: 1px solid transparent; position: relative; }
+  .nav-item .idx { font-family: var(--mono); font-size: 10px; color: var(--fg-2); width: 18px; text-align: center; }
+  .nav-item.active { background: var(--nav-active-bg); border-color: var(--nav-active-border); color: #fff; font-weight: 550; }
+  .nav-item.active::before { content: ''; position: absolute; left: -10px; top: 6px; bottom: 6px; width: 3px; border-radius: 0 3px 3px 0; background: var(--title-bar-bg); box-shadow: 0 0 10px rgba(77,141,255,.5); }
+  .nav-item.active .idx { color: var(--accent); }
+
+  .sidebar-foot { border-top: 1px solid var(--border); padding: 11px 15px 13px; font-size: 10px; color: var(--fg-2); font-family: var(--mono); }
+  .foot-status { display: flex; align-items: center; gap: 7px; color: var(--green); margin-bottom: 8px; }
+  .foot-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .foot-actions span { border: 1px solid var(--border-2); border-radius: 7px; padding: 3px 8px; font-size: 9.5px; color: var(--fg-1); background: rgba(18,34,55,.55); }
+
+  /* product dropdown (optional screenshot) */
+  .product-menu {
+    display: none; position: absolute; left: 12px; top: 165px; width: 326px; padding: 10px;
+    background: linear-gradient(180deg, rgba(17,33,56,.99), rgba(9,19,33,.99));
+    border: 1px solid rgba(148,163,184,.26); border-radius: 13px;
+    box-shadow: 0 26px 70px -20px rgba(0,0,0,.95), 0 0 0 1px rgba(77,141,255,.08);
+    z-index: 99;
+  }
+  body.menu-open .product-menu { display: block; }
+  .pm-title { display: flex; justify-content: space-between; align-items: center; padding: 2px 6px 8px; font-size: 10px; color: var(--fg-2); letter-spacing: .8px; text-transform: uppercase; }
+  .pm-item { display: flex; align-items: center; gap: 10px; padding: 9px 9px; border-radius: 9px; border: 1px solid transparent; }
+  .pm-item.active { background: rgba(77,141,255,.1); border-color: rgba(77,141,255,.26); }
+  .pm-radio { width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--border-2); display: grid; place-items: center; font-size: 9px; color: var(--accent); flex: 0 0 17px; }
+  .pm-item.active .pm-radio { border-color: var(--accent); background: rgba(77,141,255,.17); }
+  .pm-info { flex: 1; min-width: 0; }
+  .pm-info b { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--fg); }
+  .pm-info span { display: block; font-size: 10px; color: var(--fg-2); margin-top: 1px; }
+  .pm-status { font-size: 9.5px; white-space: nowrap; padding: 1px 6px; border-radius: 999px; }
+  .pm-status.on { color: var(--green); background: var(--ok-tint); border: 1px solid var(--ok-line); }
+  .pm-status.off { color: var(--fg-2); background: var(--chip-bg); border: 1px solid var(--chip-border); }
+  .pm-foot { border-top: 1px solid var(--border); margin-top: 7px; padding: 9px 7px 2px; }
+  .pm-foot b { display: block; color: var(--accent); font-size: 11px; font-weight: 600; }
+  .pm-foot small { display: block; color: var(--fg-2); font-size: 9.5px; margin-top: 3px; line-height: 1.5; }
+
+  /* main */
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .main::before { content: ''; display: block; height: 1px; background: linear-gradient(90deg, transparent, rgba(77,141,255,.35), rgba(34,211,238,.22), transparent); }
+  .page { padding: 26px 32px 44px; max-width: 1350px; width: 100%; }
+  .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 18px; }
+  .crumbs { font-size: 9.5px; color: var(--accent); font-family: var(--mono); letter-spacing: 1.8px; margin-bottom: 7px; text-transform: uppercase; }
+  .page-head h1 { font-size: 26px; margin: 0 0 4px; font-weight: 650; letter-spacing: -.5px; line-height: 1.2; color: #f4f8ff; }
+  .page-head p { margin: 0; color: var(--fg-1); font-size: 12.5px; }
+  .context-pill { display: flex; align-items: center; gap: 9px; padding: 8px 11px; border: 1px solid rgba(77,141,255,.28); border-radius: 11px; background: rgba(77,141,255,.08); margin-top: 3px; white-space: nowrap; }
+  .context-pill .cp-label { font-size: 9px; color: var(--accent); letter-spacing: 1px; font-family: var(--mono); }
+  .context-pill .cp-id { font-family: var(--mono); font-size: 11.5px; color: #fff; font-weight: 650; }
+  .context-pill .cp-name { font-size: 10px; color: var(--fg-1); }
+  .context-pill .cp-btn { font-size: 10px; color: var(--fg-1); border-left: 1px solid var(--border-2); padding-left: 9px; margin-left: 2px; }
+
+  .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--r-lg); margin-bottom: 14px; overflow: hidden; box-shadow: var(--card-shadow); }
+  .card.hero { border-color: var(--hero-border); background: var(--hero-bg); box-shadow: var(--hero-shadow); }
+  .card-head { padding: 12px 17px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card-head-bg); }
+  .card-title { font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .card-title::before { content: ''; width: 3px; height: 13px; border-radius: 3px; background: var(--title-bar-bg); box-shadow: 0 0 10px rgba(77,141,255,.5); }
+  .card-body { padding: 16px 18px; }
+
+  .dash-top { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(290px, .88fr); gap: 14px; margin-bottom: 14px; }
+  .dash-top > .card { margin-bottom: 0; height: 100%; }
+  .next-step-card { padding: 16px 19px; display: flex; flex-direction: column; gap: 11px; justify-content: space-between; }
+  .eyebrow { font-family: var(--mono); font-size: 9px; letter-spacing: 1.3px; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .next-step-card h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -.3px; line-height: 1.35; color: #f5f9ff; }
+  .next-step-card p { margin: 4px 0 0; color: var(--fg-1); font-size: 12px; max-width: 700px; }
+  .guide-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+  .guide-step { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 10px; color: var(--fg-2); background: var(--subtle-bg); }
+  .guide-step.done { color: var(--green); border-color: var(--ok-line); }
+  .guide-step.active { color: var(--fg); border-color: var(--accent); background: rgba(77,141,255,.12); }
+  .guide-step-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-grid; place-items: center; font-family: var(--mono); font-size: 8px; background: var(--chip-bg); }
+  .guide-step.done .guide-step-dot { color: var(--green); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border-2); border-radius: 8px; padding: 6px 12px; font-size: 11.5px; font-weight: 550; color: var(--fg); background: rgba(18,34,55,.55); }
+  .btn.primary { background: linear-gradient(135deg, #3677f2, #245fd6); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px rgba(54,119,242,.7), inset 0 1px 0 rgba(255,255,255,.22); }
+  .btn.ghost { background: transparent; }
+
+  .env-card .card-head { padding: 9px 14px; }
+  .env-card .card-body { padding: 11px 15px 13px; }
+  .env-title-row { display: flex; align-items: center; gap: 7px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+  .badge.success { background: var(--ok-tint); color: var(--green); border-color: var(--ok-line); }
+  .badge.info { background: var(--cyan-tint); color: var(--cyan); border-color: var(--cyan-line); }
+  .badge.neutral { background: var(--chip-bg); color: var(--fg-1); border-color: var(--chip-border); }
+  .badge.accent { background: rgba(77,141,255,.12); color: #9fc3ff; border-color: rgba(77,141,255,.3); }
+  .env-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 8px; }
+  .env-line { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--fg-1); }
+  .env-line .tick { color: var(--green); font-size: 10px; }
+  .env-sub { font-size: 10px; color: var(--fg-2); margin-top: 7px; }
+
+  /* product space card */
+  .product-space { border-color: rgba(77,141,255,.25); }
+  .product-space .card-head { background: linear-gradient(90deg, rgba(77,141,255,.1), rgba(34,211,238,.03), transparent); }
+  .ps-grid { display: grid; grid-template-columns: 1.08fr 1.2fr .95fr; gap: 0; padding: 0; }
+  .ps-col { padding: 14px 17px 15px; border-right: 1px solid var(--border); min-width: 0; }
+  .ps-col:last-child { border-right: none; }
+  .ps-k { font-size: 9px; color: var(--fg-2); letter-spacing: 1px; text-transform: uppercase; font-family: var(--mono); margin-bottom: 7px; }
+  .ps-id-row { display: flex; align-items: center; gap: 9px; }
+  .ps-model { font-family: var(--mono); font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -.2px; }
+  .ps-name { font-size: 12px; color: var(--fg-1); margin-top: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .chip { font-size: 9.5px; color: var(--fg-1); background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 999px; padding: 1px 7px; }
+  .chip.green { color: var(--green); background: var(--ok-tint); border-color: var(--ok-line); }
+  .chip.blue { color: #9fc3ff; background: rgba(77,141,255,.1); border-color: rgba(77,141,255,.28); }
+  .dev-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+  .dev-row { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 9.5px; color: var(--fg-1); }
+  .dev-sn { color: var(--fg); }
+  .dev-note { margin-left: auto; font-family: var(--sans); font-size: 9px; color: var(--fg-2); }
+  .ps-path-row { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; border-bottom: 1px dashed rgba(148,163,184,.09); font-size: 10.5px; }
+  .ps-path-row:last-child { border-bottom: none; }
+  .ps-path-label { flex: 0 0 66px; color: var(--fg-2); font-size: 9.5px; }
+  .ps-path { font-family: var(--mono); font-size: 10.2px; color: #c7d7eb; word-break: break-all; }
+  .ps-path em { font-style: normal; color: var(--accent); }
+  .rules { display: flex; flex-direction: column; gap: 6px; }
+  .rule { display: flex; align-items: flex-start; gap: 6px; font-size: 10.5px; color: var(--fg-1); line-height: 1.5; }
+  .rule .ico { color: var(--green); flex: 0 0 12px; font-size: 10px; margin-top: 1px; }
+  .rule .ico.blue { color: var(--accent); }
+
+  /* path config card */
+  .path-card .card-body { padding: 13px 17px 13px; }
+  .grid3 { display: grid; grid-template-columns: 1.05fr 1.08fr 1.05fr; gap: 13px; }
+  .field .lbl { display: flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 650; letter-spacing: .7px; color: var(--fg-1); text-transform: uppercase; margin-bottom: 5px; }
+  .field-tag { font-size: 8px; letter-spacing: 0; text-transform: none; color: var(--accent); background: rgba(77,141,255,.12); border: 1px solid rgba(77,141,255,.28); border-radius: 5px; padding: 1px 5px; font-weight: 600; }
+  .input { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; padding: 6px 9px; font-size: 10.3px; font-family: var(--mono); color: #d9e6f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .field .hint { font-size: 9.5px; color: var(--fg-2); margin-top: 4px; line-height: 1.45; }
+  .path-foot { display: flex; align-items: center; gap: 7px; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .path-foot .pf-label { font-size: 10px; color: var(--fg-2); margin-right: 2px; }
+  .pill-device { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border-radius: 999px; font-family: var(--mono); font-size: 9.5px; color: var(--fg-1); border: 1px solid var(--border); background: var(--chip-bg); }
+  .pill-device .online-dot { width: 5px; height: 5px; }
+  .pill-device .same { font-family: var(--sans); color: var(--green); font-size: 9px; margin-left: 2px; }
+
+  .toast {
+    position: fixed; right: 28px; bottom: 24px; z-index: 30; display: flex; align-items: flex-start; gap: 9px;
+    padding: 11px 14px; background: rgba(15,31,52,.97); border: 1px solid rgba(61,220,151,.35); border-radius: 11px;
+    box-shadow: 0 18px 50px -20px rgba(0,0,0,.9); font-size: 11px; color: var(--fg); max-width: 360px;
+  }
+  .toast .check { color: var(--green); font-size: 14px; line-height: 1.2; }
+  .toast b { color: #fff; font-weight: 600; }
+  .toast span { display: block; color: var(--fg-1); font-size: 10px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="xts-split-icon-64.png" alt="">
+      <div>
+        <div class="brand-title">XTS SplitTool</div>
+        <div class="brand-sub">SPLIT CONSOLE</div>
+      </div>
+    </div>
+
+    <div class="product-card" id="productCard" onclick="document.body.classList.toggle('menu-open')">
+      <div class="pc-head">
+        <span class="pc-label">产品空间</span>
+        <span class="pc-code">PRODUCT</span>
+      </div>
+      <div class="pc-current">
+        <div class="pc-icon">▣</div>
+        <div>
+          <div class="pc-id">SNH-IC801 <span class="caret">▾</span></div>
+          <div class="pc-name">深能鸿边缘网关</div>
+        </div>
+      </div>
+      <div class="pc-meta">
+        <span class="online-dot"></span>
+        <span>2 台设备在线</span>
+        <span class="pc-sep">·</span>
+        <span>按型号隔离</span>
+        <span class="pc-tag">已隔离</span>
+      </div>
+    </div>
+
+    <div class="product-menu">
+      <div class="pm-title"><span>切换产品空间</span><span>3 个产品</span></div>
+      <div class="pm-item active">
+        <div class="pm-radio">✓</div>
+        <div class="pm-info"><b>SNH-IC801</b><span>深能鸿边缘网关</span></div>
+        <span class="pm-status on">2 台在线</span>
+      </div>
+      <div class="pm-item">
+        <div class="pm-radio"></div>
+        <div class="pm-info"><b>SNH-IC802</b><span>边缘网关 Pro</span></div>
+        <span class="pm-status on">1 台在线</span>
+      </div>
+      <div class="pm-item">
+        <div class="pm-radio"></div>
+        <div class="pm-info"><b>RK3588-EVB</b><span>RK3588 开发板</span></div>
+        <span class="pm-status off">0 台在线</span>
+      </div>
+      <div class="pm-foot">
+        <b>＋ 手动登记产品空间</b>
+        <small>首次接入的新产品会自动识别并创建目录，不混入现有产品。</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group-label">总览</div>
+      <div class="nav-item active"><span class="idx">⌂</span><span>首页</span></div>
+      <div class="nav-group-label">流程</div>
+      <div class="nav-item"><span class="idx">1</span><span>全量测试</span></div>
+      <div class="nav-item"><span class="idx">2</span><span>拆测</span></div>
+      <div class="nav-item"><span class="idx">3</span><span>执行</span></div>
+      <div class="nav-item"><span class="idx">4</span><span>收集</span></div>
+      <div class="nav-item"><span class="idx">5</span><span>合并</span></div>
+      <div class="nav-item"><span class="idx">6</span><span>校验</span></div>
+      <div class="nav-item"><span class="idx">7</span><span>分析</span></div>
+      <div class="nav-group-label">数据</div>
+      <div class="nav-item"><span class="idx">8</span><span>报告浏览</span></div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="foot-status"><span class="online-dot"></span><span>服务已连接</span><span class="dim">v1.20.5</span></div>
+      <div class="foot-actions"><span>环境设置</span><span>风格 · 深海</span><span>检查更新</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="crumbs">HOME / PRODUCT WORKSPACE</div>
+          <h1>首页</h1>
+          <p>配置一次路径并按提示完成当前步骤，即可完成报告拆测、复测和汇总。</p>
+        </div>
+        <div class="context-pill">
+          <span class="online-dot"></span>
+          <div>
+            <div class="cp-label">当前产品空间</div>
+            <div><span class="cp-id">SNH-IC801</span> <span class="cp-name">· 深能鸿边缘网关</span></div>
+          </div>
+          <span class="cp-btn">切换</span>
+        </div>
+      </div>
+
+      <div class="dash-top">
+        <div class="card hero next-step-card">
+          <div>
+            <div class="eyebrow">开始使用 / 下一步</div>
+            <h2>产品空间已就绪，可以启动双机并行复测</h2>
+            <p>当前产品 SNH-IC801（深能鸿边缘网关），2 台同型号设备在线；全量、复测、合并与分析会自动路由到该产品的独立目录。</p>
+          </div>
+          <div class="guide-steps">
+            <span class="guide-step done"><span class="guide-step-dot">✓</span>选择套件目录</span>
+            <span class="guide-step done"><span class="guide-step-dot">✓</span>环境就绪</span>
+            <span class="guide-step done"><span class="guide-step-dot">✓</span>产品已登记</span>
+            <span class="guide-step active"><span class="guide-step-dot">4</span>复测与汇总</span>
+          </div>
+          <div class="actions">
+            <span class="btn primary">开始一键全流程</span>
+            <span class="btn ghost">切换首轮报告</span>
+          </div>
+        </div>
+
+        <div class="card env-card">
+          <div class="card-head">
+            <span class="card-title" style="font-size:12px">XTS 环境</span>
+            <span class="badge success">环境就绪</span>
+          </div>
+          <div class="card-body">
+            <div class="env-title-row">
+              <span class="badge info">2 台设备在线</span>
+              <span class="badge accent">同一产品</span>
+            </div>
+            <div class="env-grid">
+              <div class="env-line"><span class="tick">✓</span>xdevice 已检测</div>
+              <div class="env-line"><span class="tick">✓</span>hdc 可用</div>
+              <div class="env-line"><span class="tick">✓</span>测试套件 / 配置</div>
+              <div class="env-line"><span class="tick">✓</span>路径校验通过</div>
+            </div>
+            <div class="env-sub">最近检测 20:15:09 · 产品参数读取自当前在线设备</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card product-space">
+        <div class="card-head">
+          <span class="card-title">产品空间</span>
+          <span class="row tight" style="display:flex;gap:6px;align-items:center">
+            <span class="badge success">自动路由已开启</span>
+            <span class="badge neutral">首次接入自动建档</span>
+          </span>
+        </div>
+        <div class="ps-grid">
+          <div class="ps-col">
+            <div class="ps-k">当前产品</div>
+            <div class="ps-id-row">
+              <div>
+                <div class="ps-model">SNH-IC801</div>
+                <div class="ps-name">深能鸿边缘网关</div>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip blue">来源：const.product.model</span>
+              <span class="chip">首次接入 2026-12-29</span>
+            </div>
+            <div class="dev-rows">
+              <div class="dev-row"><span class="online-dot"></span><span class="dev-sn">8801...a7a00</span><span class="dev-note">设备 1 · 在线</span></div>
+              <div class="dev-row"><span class="online-dot"></span><span class="dev-sn">8801...eca07a00</span><span class="dev-note">设备 2 · 在线</span></div>
+            </div>
+            <div class="dev-note" style="margin: 7px 0 0; font-size:9.5px; color: var(--fg-2)">同型号多块板卡共用同一个产品目录</div>
+          </div>
+
+          <div class="ps-col">
+            <div class="ps-k">目录路由（当前产品）</div>
+            <div class="ps-path-row">
+              <span class="ps-path-label">原始报告</span>
+              <span class="ps-path">acts\reports\<em>SNH-IC801</em>\</span>
+            </div>
+            <div class="ps-path-row">
+              <span class="ps-path-label">运行时状态</span>
+              <span class="ps-path">acts\_products\<em>SNH-IC801</em>\</span>
+            </div>
+            <div class="ps-path-row">
+              <span class="ps-path-label">复测结果</span>
+              <span class="ps-path">XTS复测结果\<em>SNH-IC801</em>\</span>
+            </div>
+            <div class="chips" style="margin-top:10px">
+              <span class="chip green">进度 / 断点按产品隔离</span>
+              <span class="chip">首轮记录按产品隔离</span>
+            </div>
+          </div>
+
+          <div class="ps-col">
+            <div class="ps-k">隔离规则</div>
+            <div class="rules">
+              <div class="rule"><span class="ico">✓</span><span>同一产品的多块板卡共用产品目录</span></div>
+              <div class="rule"><span class="ico blue">✓</span><span>每台设备独立容器和断点，按 SN 后 8 位区分</span></div>
+              <div class="rule"><span class="ico blue">✓</span><span>不同产品禁止混跑双机并行</span></div>
+              <div class="rule"><span class="ico">✓</span><span>切换产品后，页面路径自动带产品子目录</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card path-card">
+        <div class="card-head">
+          <span class="card-title">路径配置</span>
+          <span class="dim" style="font-size:10.5px">已按当前产品空间自动带入，切换产品后同步更新</span>
+        </div>
+        <div class="card-body">
+          <div class="grid3">
+            <div class="field">
+              <div class="lbl">xdevice 工程目录</div>
+              <div class="input">E:\6_XTS_Packages&amp;Issues\ws_loong\acts</div>
+              <div class="hint">官方 XTS 套件根目录（含 testcases / config）</div>
+            </div>
+            <div class="field">
+              <div class="lbl">REPORTS 原始报告目录 <span class="field-tag">自动带产品目录</span></div>
+              <div class="input">...\acts\reports\SNH-IC801</div>
+              <div class="hint">xdevice 输出只写入当前产品的 reports 子目录</div>
+            </div>
+            <div class="field">
+              <div class="lbl">复测结果根目录 <span class="field-tag">自动带产品目录</span></div>
+              <div class="input">E:\XTS复测结果\SNH-IC801</div>
+              <div class="hint">collect / merge / 校验 / 分析只使用该产品目录</div>
+            </div>
+          </div>
+          <div class="path-foot">
+            <span class="pf-label">当前产品在线设备</span>
+            <span class="pill-device"><span class="online-dot"></span>8801...a7a00 <span class="same">同产品</span></span>
+            <span class="pill-device"><span class="online-dot"></span>8801...eca07a00 <span class="same">同产品</span></span>
+            <span style="margin-left:auto; color: var(--fg-2); font-size:9.5px">双机并行允许 · 不同产品设备会被拦截</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast">
+  <div class="check">✓</div>
+  <div>
+    <b>检测到新接入设备：SNH-IC801</b>
+    <span>已登记产品「深能鸿边缘网关」并创建目录 reports\SNH-IC801\、_products\SNH-IC801\</span>
+  </div>
+</div>
+
+<script>
+  if (new URLSearchParams(location.search).get('menu') === '1') {
+    document.body.classList.add('menu-open');
+  }
+</script>
+</body>
+</html>
