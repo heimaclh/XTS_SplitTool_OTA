@@ -1,11 +1,11 @@
 {
-  "version": "1.20.2",
-  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.2/XTS_SplitTool_Setup_v1.20.2.exe",
+  "version": "1.20.3",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.3/XTS_SplitTool_Setup_v1.20.3.exe",
   "urls": [
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.20.2.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.2/XTS_SplitTool_Setup_v1.20.2.exe"
+    "http://10.71.1.61/XTS_SplitTool_Setup_v1.20.3.exe",
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.3/XTS_SplitTool_Setup_v1.20.3.exe"
   ],
-  "sha256": "d46a7f6111f35a9244aacb5828da2b1a948e1134849b1f59594b73bf1feec4bb",
-  "notes": "1.20.2：修复 Windows 安装包最低系统版本限制为 Windows 11 导致 Windows 10 提示无法安装的问题，安装包现支持 Windows 10 / Windows 11 x64；同步更新安装和打包说明。",
+  "sha256": "2dd5135b269dea34f28e746bc92dec40294c82887abcb38bbf04da7927b834ab",
+  "notes": "1.20.3：默认 OTA 更新源切换到公司内网 http://10.71.1.61/latest.json，后续检查和安装包下载优先走内网服务器，GitHub 保留备用；发布脚本同步更新内网 OTA 清单和安装包。",
   "mandatory": false
 }
