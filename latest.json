@@ -1,11 +1,10 @@
 {
-  "version": "1.20.0",
-  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.0/XTS_SplitTool_Setup_v1.20.0.exe",
+  "version": "1.20.1",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.1/XTS_SplitTool_Setup_v1.20.1.exe",
   "urls": [
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/XTS_SplitTool_Setup_v1.20.0.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.0/XTS_SplitTool_Setup_v1.20.0.exe"
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.1/XTS_SplitTool_Setup_v1.20.1.exe"
   ],
-  "sha256": "912ea708531f449e9cd6a60d8ade1767f53747087ee75119b1246d69e950e5a9",
-  "notes": "1.20.0：支持「从零开始 + 双设备」全流程，初始全量按 PCS 最小集模块拆分到两台设备并行执行并自动合并完整首轮报告，随后继续拆测与双机并行复测；PCS 最小集不可用时回退单机。首轮完成后顺延 collect since 避免初始分片报告误收；启动前校验两台设备 SN；前端明确显示双机并行状态。",
+  "sha256": "63a812665d4d5ba1e13ffa9749363953cba51abc961584d054a52b0590d0ae61",
+  "notes": "1.20.1：修复 xts_verify.py 五项一致性校验失败时仍返回退出码 0 的问题；现在通过返回 0、发现差异返回 1、报告异常返回 2，一键全流程会在校验失败后自动停止，不再继续生成分析结果。",
   "mandatory": false
 }
