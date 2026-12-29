@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="deep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTS SplitTool · 知识库 UI 预览</title>
+<style>
+  :root{
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;
+    --bg:#060d17;--bg-1:#0a1524;--bg-2:#0e1b2d;--bg-3:#14243a;
+    --bg-grad:radial-gradient(1100px 540px at 8% -12%,rgba(77,141,255,.13),transparent 62%),radial-gradient(900px 520px at 102% -10%,rgba(34,211,238,.07),transparent 58%),#060d17;
+    --sidebar-bg:linear-gradient(180deg,#091524,#07111e);--sidebar-border:rgba(148,163,184,.13);
+    --card-bg:linear-gradient(180deg,rgba(14,27,45,.94),rgba(10,20,34,.96));--card-border:rgba(148,163,184,.14);
+    --card-head-bg:rgba(255,255,255,.018);--card-shadow:0 18px 44px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.03);
+    --border:rgba(148,163,184,.12);--border-2:rgba(148,163,184,.22);
+    --fg:#e7eef8;--fg-1:#aab9cc;--fg-2:#7688a0;
+    --accent:#4d8dff;--accent-2:#22d3ee;--green:#3ddc97;--red:#ff6b6b;--yellow:#f5b942;--purple:#b18cff;--cyan:#4dd6e8;
+    --nav-hover-bg:rgba(148,163,184,.07);--nav-active-bg:linear-gradient(90deg,rgba(77,141,255,.16),rgba(77,141,255,.03));--nav-active-border:rgba(77,141,255,.22);
+    --title-bar-bg:linear-gradient(180deg,var(--accent),var(--accent-2));
+    --hero-bg:linear-gradient(135deg,rgba(17,40,67,.96),rgba(11,24,41,.98) 60%,rgba(9,35,49,.94));--hero-border:rgba(77,141,255,.3);
+    --hero-shadow:0 26px 70px -34px rgba(77,141,255,.45),inset 0 1px 0 rgba(255,255,255,.04);
+    --input-bg:rgba(5,12,22,.72);--input-border:rgba(148,163,184,.22);
+    --chip-bg:rgba(148,163,184,.08);--chip-border:rgba(148,163,184,.18);--subtle-bg:rgba(12,24,41,.55);
+    --ok-tint:rgba(61,220,151,.1);--ok-line:rgba(61,220,151,.28);
+    --err-tint:rgba(255,107,107,.1);--err-line:rgba(255,107,107,.28);
+    --warn-tint:rgba(245,185,66,.1);--warn-line:rgba(245,185,66,.28);
+    --purple-tint:rgba(177,140,255,.1);--purple-line:rgba(177,140,255,.28);
+    --cyan-tint:rgba(77,214,232,.1);--cyan-line:rgba(77,214,232,.28);
+    --r:10px;--r-lg:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{color:var(--fg);font:13px/1.6 var(--sans);-webkit-font-smoothing:antialiased;background:var(--bg-grad);background-attachment:fixed}
+  .mono{font-family:var(--mono)} .dim{color:var(--fg-2)}
+  a{color:inherit;text-decoration:none}
+  .app{display:flex;min-height:100vh;width:1600px;margin:0 auto}
+
+  /* sidebar */
+  .sidebar{width:244px;flex:0 0 244px;background:var(--sidebar-bg);border-right:1px solid var(--sidebar-border);display:flex;flex-direction:column;height:1100px;position:relative;z-index:10}
+  .brand{display:flex;align-items:center;gap:11px;padding:20px 18px 17px;border-bottom:1px solid var(--border)}
+  .brand img{width:38px;height:38px;border-radius:11px;display:block}
+  .brand-title{font-size:14.5px;font-weight:650;letter-spacing:-.15px}
+  .brand-sub{font-size:9.5px;color:var(--fg-2);margin-top:1px;letter-spacing:1.6px;font-family:var(--mono)}
+  .nav{padding:6px 10px;flex:1}
+  .nav-group-label{font-size:9.5px;letter-spacing:1.3px;color:var(--fg-2);padding:13px 11px 5px;font-weight:600;text-transform:uppercase}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:9px;color:var(--fg-1);font-size:12.5px;border:1px solid transparent;position:relative}
+  .nav-item .idx{font-family:var(--mono);font-size:10px;color:var(--fg-2);width:18px;text-align:center}
+  .nav-item.active{background:var(--nav-active-bg);border-color:var(--nav-active-border);color:#fff;font-weight:550}
+  .nav-item.active::before{content:'';position:absolute;left:-10px;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--title-bar-bg);box-shadow:0 0 10px rgba(77,141,255,.5)}
+  .nav-item.active .idx{color:var(--accent)}
+  .nav-kbd{margin-left:auto;font-family:var(--mono);font-size:8px;color:var(--accent);border:1px solid rgba(77,141,255,.3);background:rgba(77,141,255,.1);padding:0 5px;border-radius:4px;line-height:1.5}
+  .sidebar-foot{border-top:1px solid var(--border);padding:12px 15px;font-size:10px;color:var(--fg-2);font-family:var(--mono)}
+  .foot-status{display:flex;align-items:center;gap:7px;color:var(--green);margin-bottom:7px}
+  .dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:0 0 auto;background:var(--fg-2)}
+  .dot.green{background:var(--green);box-shadow:0 0 8px rgba(61,220,151,.6)}
+  .dot.blue{background:var(--accent);box-shadow:0 0 8px rgba(77,141,255,.6)}
+  .dot.yellow{background:var(--yellow);box-shadow:0 0 8px rgba(245,185,66,.5)}
+  .dot.red{background:var(--red)}
+  .foot-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .foot-actions span{border:1px solid var(--border-2);border-radius:7px;padding:3px 8px;font-size:9.5px;color:var(--fg-1);background:rgba(18,34,55,.55)}
+
+  /* main */
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .main::before{content:'';display:block;height:1px;background:linear-gradient(90deg,transparent,rgba(77,141,255,.35),rgba(34,211,238,.22),transparent)}
+  .page{padding:27px 32px 48px;max-width:1356px;width:100%}
+  .page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:16px}
+  .crumbs{font-size:9.5px;color:var(--accent);font-family:var(--mono);letter-spacing:1.8px;margin-bottom:7px;text-transform:uppercase}
+  h1{font-size:26px;margin:0 0 4px;font-weight:650;letter-spacing:-.5px;line-height:1.2;color:#f4f8ff}
+  .page-head p{margin:0;color:var(--fg-1);font-size:12.5px}
+  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--border-2);border-radius:8px;padding:6px 12px;font-size:11.5px;font-weight:550;color:var(--fg);background:rgba(18,34,55,.55);cursor:pointer;white-space:nowrap}
+  .btn.primary{background:linear-gradient(135deg,#3677f2,#245fd6);border-color:transparent;color:#fff;box-shadow:0 8px 20px -10px rgba(54,119,242,.7),inset 0 1px 0 rgba(255,255,255,.22)}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:4px 9px;font-size:10.5px;border-radius:7px}
+  .btn.link{border:none;background:none;color:var(--accent);padding:0}
+
+  .tabs{display:flex;gap:6px;margin:0 0 15px;border-bottom:1px solid var(--border);padding-bottom:0}
+  .tab{display:flex;align-items:center;gap:7px;padding:8px 13px 10px;border-bottom:2px solid transparent;color:var(--fg-1);font-size:12.5px;cursor:pointer;font-weight:550}
+  .tab.active{color:#fff;border-bottom-color:var(--accent)}
+  .tab .count{font-family:var(--mono);font-size:9px;color:var(--fg-2);background:var(--chip-bg);border:1px solid var(--chip-border);border-radius:999px;padding:0 6px;line-height:1.6}
+  .tab.active .count{color:var(--accent);background:rgba(77,141,255,.1);border-color:rgba(77,141,255,.28)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px}
+  .stat{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:11px 14px 10px;box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+  .stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.75}
+  .stat.green::before{background:var(--green)} .stat.cyan::before{background:var(--cyan)} .stat.yellow::before{background:var(--yellow)}
+  .stat .k{font-size:10px;color:var(--fg-2);letter-spacing:.2px}
+  .stat .v{font-family:var(--mono);font-size:21px;font-weight:700;line-height:1.25;margin-top:2px;color:#f4f8ff}
+  .stat .v small{font-size:10px;font-weight:500;color:var(--fg-1);margin-left:3px;font-family:var(--sans)}
+  .stat .s{font-size:9.5px;color:var(--fg-2);margin-top:2px}
+
+  .searchbar{display:flex;gap:8px;align-items:center;background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:9px 10px;margin-bottom:14px;box-shadow:var(--card-shadow)}
+  .search-input{flex:1;display:flex;align-items:center;gap:7px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:8px;padding:6px 9px;min-width:0}
+  .search-input .ico{color:var(--fg-2);font-size:12px}
+  .search-input input{border:none;background:none;outline:none;color:var(--fg);width:100%;font:11.5px var(--sans)}
+  .search-input input::placeholder{color:var(--placeholder,rgba(118,136,160,.8))}
+  .select{display:flex;align-items:center;gap:6px;border:1px solid var(--input-border);background:var(--input-bg);border-radius:8px;padding:6px 9px;font-size:10.5px;color:var(--fg-1);white-space:nowrap}
+  .select b{color:var(--fg);font-weight:500}
+  .select .caret{color:var(--fg-2);font-size:8px}
+  .filter-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 13px}
+  .filter-label{font-size:10px;color:var(--fg-2);margin-right:2px}
+  .chipf{font-size:10px;padding:3px 9px;border-radius:999px;border:1px solid var(--chip-border);background:var(--chip-bg);color:var(--fg-1);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .chipf.active{border-color:rgba(77,141,255,.45);background:rgba(77,141,255,.12);color:#cfe0ff}
+  .chipf .n{font-family:var(--mono);font-size:8.5px;color:var(--fg-2)}
+  .result-meta{margin-left:auto;font-size:10px;color:var(--fg-2)}
+
+  .kb-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:start}
+  .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--card-shadow);margin-bottom:14px}
+  .card-head{padding:11px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card-head-bg)}
+  .card-title{font-weight:600;font-size:12.5px;display:flex;align-items:center;gap:8px}
+  .card-title::before{content:'';width:3px;height:13px;border-radius:3px;background:var(--title-bar-bg);box-shadow:0 0 10px rgba(77,141,255,.5)}
+  .card-body{padding:13px 15px}
+
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+  .badge.ok{background:var(--ok-tint);color:var(--green);border-color:var(--ok-line)}
+  .badge.warn{background:var(--warn-tint);color:var(--yellow);border-color:var(--warn-line)}
+  .badge.purple{background:var(--purple-tint);color:var(--purple);border-color:var(--purple-line)}
+  .badge.cyan{background:var(--cyan-tint);color:var(--cyan);border-color:var(--cyan-line)}
+  .badge.red{background:var(--err-tint);color:var(--red);border-color:var(--err-line)}
+  .badge.blue{background:rgba(77,141,255,.1);color:#9fc3ff;border-color:rgba(77,141,255,.28)}
+  .badge.neutral{background:var(--chip-bg);color:var(--fg-1);border-color:var(--chip-border)}
+
+  .ex-list{display:flex;flex-direction:column;gap:9px}
+  .ex-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:11px 13px 10px;box-shadow:var(--card-shadow);position:relative;cursor:pointer}
+  .ex-card.selected{border-color:rgba(77,141,255,.5);background:linear-gradient(160deg,rgba(22,45,78,.9),rgba(10,21,37,.96));box-shadow:0 0 0 1px rgba(77,141,255,.14),0 18px 44px -30px rgba(77,141,255,.55)}
+  .ex-card.selected::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
+  .ex-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+  .ex-id{margin-left:auto;color:var(--fg-2);font-family:var(--mono);font-size:9px}
+  .ex-title{font-size:12.5px;font-weight:600;color:#f1f6ff;line-height:1.45;margin-bottom:4px}
+  .ex-sum{font-size:10.5px;color:var(--fg-1);line-height:1.5;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ex-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:9.5px;color:var(--fg-2)}
+  .ex-meta .mod{font-family:var(--mono);color:var(--fg-1);font-size:9.5px}
+  .ex-meta .sep{color:rgba(148,163,184,.25)}
+  .ex-hits{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+
+  .detail-head{padding:13px 15px 11px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,rgba(77,141,255,.1),rgba(34,211,238,.03),transparent)}
+  .detail-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .detail-top .id{font-family:var(--mono);font-size:9.5px;color:var(--fg-2);margin-left:auto}
+  .detail-title{font-size:15px;font-weight:650;line-height:1.45;color:#f6faff;margin:0}
+  .detail-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .detail-body{padding:13px 15px 14px}
+  .section-label{font-size:9px;font-family:var(--mono);letter-spacing:1.1px;color:var(--fg-2);text-transform:uppercase;margin:0 0 5px;font-weight:600}
+  .reason-box{border:1px solid rgba(77,141,255,.22);background:rgba(77,141,255,.065);border-radius:9px;padding:9px 11px;margin-bottom:10px;font-size:11px;line-height:1.65;color:#d8e5f7}
+  .reason-box b{color:#fff;font-weight:600}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:9px 0 10px}
+  .kv{background:var(--subtle-bg);border:1px solid var(--border);border-radius:8px;padding:6px 8px;min-width:0}
+  .kv .k{font-size:9px;color:var(--fg-2);margin-bottom:2px}
+  .kv .v{font-size:10.5px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kv .v.mono{font-family:var(--mono);font-size:10px}
+  .rule-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px}
+  .code-chip{font-family:var(--mono);font-size:9.5px;color:#bcd6ff;background:rgba(5,12,22,.7);border:1px solid var(--input-border);border-radius:6px;padding:2px 6px}
+  .divider{height:1px;background:var(--border);margin:11px 0}
+  .hit-card{border:1px solid rgba(61,220,151,.22);background:var(--ok-tint);border-radius:9px;padding:8px 10px;display:flex;align-items:center;gap:8px}
+  .hit-card .txt{min-width:0;flex:1}
+  .hit-card .t1{font-size:10px;color:var(--green);font-weight:600}
+  .hit-card .t2{font-size:9.5px;color:var(--fg-1);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono)}
+  .detail-actions{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+
+  /* FAQ */
+  .faq-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.62fr);gap:14px;align-items:start}
+  .faq-list{display:flex;flex-direction:column;gap:9px}
+  .faq-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:12px 14px;box-shadow:var(--card-shadow)}
+  .faq-card.open{border-color:rgba(77,141,255,.42);background:linear-gradient(160deg,rgba(21,43,74,.85),rgba(10,21,37,.96))}
+  .faq-q{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:600;color:#f1f6ff;line-height:1.5}
+  .faq-q .qmark{color:var(--accent);font-family:var(--mono);font-size:11px;background:rgba(77,141,255,.12);border:1px solid rgba(77,141,255,.25);border-radius:5px;width:18px;height:18px;display:inline-grid;place-items:center;flex:0 0 18px;margin-top:1px}
+  .faq-q .faq-tags{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .faq-a{margin:8px 0 0 26px;font-size:11px;color:var(--fg-1);line-height:1.7}
+  .faq-a code{font-family:var(--mono);font-size:10px;background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:5px;padding:1px 5px;color:#cfe0ff}
+  .faq-steps{margin:7px 0 0;padding:8px 10px;background:rgba(5,12,22,.5);border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:10px;line-height:1.7;color:#cbd9eb}
+  .faq-foot{display:flex;align-items:center;gap:8px;margin:9px 0 0 26px;font-size:9.5px;color:var(--fg-2)}
+  .faq-foot .helpful{margin-left:auto;display:flex;gap:5px}
+  .mini-btn{font-size:9.5px;border:1px solid var(--border-2);border-radius:6px;padding:1px 7px;color:var(--fg-1);background:rgba(18,34,55,.5)}
+  .side-card .card-body{padding:13px 15px}
+  .submit-box{border:1px solid rgba(77,141,255,.25);background:linear-gradient(150deg,rgba(24,51,89,.75),rgba(10,24,42,.85));border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:var(--card-shadow)}
+  .submit-box h3{margin:0 0 4px;font-size:13px;color:#f3f8ff}
+  .submit-box p{margin:0 0 10px;font-size:10.5px;line-height:1.6;color:var(--fg-1)}
+  .tag-cloud{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:10px;color:var(--fg-1);background:var(--chip-bg);border:1px solid var(--chip-border);border-radius:999px;padding:2px 8px}
+  .tag.hot{color:var(--accent);border-color:rgba(77,141,255,.3);background:rgba(77,141,255,.1)}
+  .recent-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border)}
+  .recent-row:last-child{border-bottom:none;padding-bottom:0}
+  .recent-row .r-title{font-size:10.5px;color:var(--fg);line-height:1.5}
+  .recent-row .r-meta{font-size:9px;color:var(--fg-2);margin-top:2px;font-family:var(--mono)}
+
+  /* analysis integration view */
+  .analysis-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;padding:10px 13px;border:1px solid var(--border);border-radius:11px;background:var(--subtle-bg)}
+  .analysis-top .left{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--fg-1)}
+  .analysis-top .left b{color:var(--fg)}
+  .tbl-wrap{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--card-shadow);margin-bottom:14px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:11px}
+  table.tbl th{text-align:left;padding:9px 11px;background:var(--table-head-bg,rgba(5,12,22,.55));border-bottom:1px solid var(--border);color:var(--fg-2);font-size:9.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+  table.tbl td{padding:8px 11px;border-bottom:1px solid rgba(148,163,184,.08);vertical-align:middle}
+  table.tbl tr:last-child td{border-bottom:none}
+  table.tbl tr.selected td{background:rgba(77,141,255,.08)}
+  .row-hl{cursor:pointer}
+  .case-name{font-family:var(--mono);font-size:10px;color:var(--fg)}
+  .trace{font-size:9.5px;color:var(--fg-2);max-width:330px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .match-badge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:600;border-radius:999px;padding:2px 7px;border:1px solid transparent}
+  .match-badge.hit{background:var(--ok-tint);color:var(--green);border-color:var(--ok-line)}
+  .match-badge.miss{background:var(--chip-bg);color:var(--fg-2);border-color:var(--chip-border)}
+  .analysis-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:14px;align-items:start}
+  .drawer{background:var(--card-bg);border:1px solid rgba(77,141,255,.4);border-radius:var(--r-lg);box-shadow:0 18px 44px -30px rgba(77,141,255,.5);overflow:hidden}
+  .drawer-head{padding:12px 14px 10px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,rgba(77,141,255,.12),transparent)}
+  .drawer-body{padding:12px 14px}
+  .mini-fail{border:1px solid var(--border);border-radius:9px;padding:9px 10px;background:var(--subtle-bg);margin-bottom:10px}
+  .mini-fail .lbl{font-size:9px;color:var(--fg-2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
+  .mini-fail .case{font-family:var(--mono);font-size:10px;color:var(--fg);line-height:1.6}
+  .mini-fail .msg{margin-top:4px;font-family:var(--mono);font-size:9.5px;color:#ffb0b0;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.18);border-radius:6px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .view{display:none}
+  .view.active{display:block}
+  .proto-note{margin-top:10px;font-size:9.5px;color:var(--fg-2);display:flex;justify-content:space-between;gap:10px}
+  .proto-note code{font-family:var(--mono);color:var(--fg-1)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="xts-split-icon-64.png" alt="">
+      <div>
+        <div class="brand-title">XTS SplitTool</div>
+        <div class="brand-sub">SPLIT CONSOLE</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-group-label">总览</div>
+      <div class="nav-item"><span class="idx">⌂</span><span>首页</span></div>
+      <div class="nav-group-label">流程</div>
+      <div class="nav-item"><span class="idx">1</span><span>全量测试</span></div>
+      <div class="nav-item"><span class="idx">2</span><span>拆测</span></div>
+      <div class="nav-item"><span class="idx">3</span><span>执行</span></div>
+      <div class="nav-item"><span class="idx">4</span><span>收集</span></div>
+      <div class="nav-item"><span class="idx">5</span><span>合并</span></div>
+      <div class="nav-item"><span class="idx">6</span><span>校验</span></div>
+      <div class="nav-item"><span class="idx">7</span><span>分析</span></div>
+      <div class="nav-group-label">数据</div>
+      <div class="nav-item"><span class="idx">8</span><span>报告浏览</span></div>
+      <div class="nav-group-label">知识</div>
+      <div class="nav-item active"><span class="idx">9</span><span>知识库</span><span class="nav-kbd">KB</span></div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="foot-status"><span class="dot green"></span><span>服务已连接</span><span class="dim">v1.20.5</span></div>
+      <div class="foot-actions"><span>环境设置</span><span>风格 · 深海</span><span>检查更新</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ================= VIEW: XTS WAIVERS ================= -->
+    <div class="view active" id="view-waivers">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <div class="crumbs">KNOWLEDGE / XTS WAIVERS</div>
+            <h1>知识库</h1>
+            <p>沉淀 XTS 测试豁免与常见使用问题，让失败排查有据可查、少走弯路。</p>
+          </div>
+          <div class="actions">
+            <span class="btn ghost">导入 / 导出</span>
+            <span class="btn primary">＋ 新增豁免</span>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <a class="tab active" href="?view=waivers"><span>XTS 豁免库</span><span class="count">128</span></a>
+          <a class="tab" href="?view=faq"><span>使用问题</span><span class="count">46</span></a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">已收录豁免</div><div class="v">128<small>条</small></div><div class="s">覆盖 4 个产品 · 36 个模块</div></div>
+          <div class="stat green"><div class="k">累计自动命中</div><div class="v">2,436<small>次</small></div><div class="s">近 30 天 · 命中率 18.4%</div></div>
+          <div class="stat cyan"><div class="k">已收录使用问题</div><div class="v">46<small>条</small></div><div class="s">本周新增 5 条 · 12 个分类</div></div>
+          <div class="stat yellow"><div class="k">待复核</div><div class="v">6<small>条</small></div><div class="s">30 天内到期 2 条</div></div>
+        </div>
+
+        <div class="searchbar">
+          <div class="search-input"><span class="ico">⌕</span><input value="" placeholder="搜索模块 / suite / 用例名 / 报错关键字 / 豁免说明…" readonly></div>
+          <div class="select">失败类型 <b>全部</b><span class="caret">▾</span></div>
+          <div class="select">产品 <b>SNH-IC801</b><span class="caret">▾</span></div>
+          <div class="select">状态 <b>已生效</b><span class="caret">▾</span></div>
+        </div>
+
+        <div class="filter-chips">
+          <span class="filter-label">分类</span>
+          <span class="chipf active">全部 <span class="n">128</span></span>
+          <span class="chipf">设备问题 <span class="n">46</span></span>
+          <span class="chipf">系统版本不支持 <span class="n">31</span></span>
+          <span class="chipf">无需求 <span class="n">38</span></span>
+          <span class="chipf">环境限制 <span class="n">13</span></span>
+          <span class="result-meta">当前筛选 12 条 · 按最近更新排序</span>
+        </div>
+
+        <div class="kb-layout">
+          <div class="ex-list">
+            <div class="ex-card selected">
+              <div class="ex-top">
+                <span class="badge ok">● 已生效</span>
+                <span class="badge warn">设备问题</span>
+                <span class="ex-id">XTS-EX-0042</span>
+              </div>
+              <div class="ex-title">RK3588 板卡未装配摄像头模组，Camera 用例不适用</div>
+              <div class="ex-sum">板卡硬件未装配摄像头与 ISP 模组，HDF 驱动初始化失败，Camera 相关用例无法运行，属于硬件能力缺失，非软件缺陷。</div>
+              <div class="ex-meta">
+                <span class="mod">ActsCameraTest</span><span class="sep">·</span><span>SNH-IC801</span><span class="sep">·</span><span>SEHONOS 6.1.x</span>
+                <span class="ex-hits">命中 18 次</span>
+              </div>
+            </div>
+            <div class="ex-card">
+              <div class="ex-top">
+                <span class="badge ok">● 已生效</span>
+                <span class="badge purple">系统版本不支持</span>
+                <span class="ex-id">XTS-EX-0039</span>
+              </div>
+              <div class="ex-title">OpenHarmony 6.1 暂未实现 NFC 新特性接口</div>
+              <div class="ex-sum">当前基线 6.1.0.04 不包含 NFC 能力，NAPI 返回 not supported；等待后续版本支持，不影响本轮认证结论。</div>
+              <div class="ex-meta">
+                <span class="mod">ActsNfcTest</span><span class="sep">·</span><span>SNH-IC801</span><span class="sep">·</span><span>SEHONOS 6.1.x</span>
+                <span class="ex-hits">命中 7 次</span>
+              </div>
+            </div>
+            <div class="ex-card">
+              <div class="ex-top">
+                <span class="badge ok">● 已生效</span>
+                <span class="badge blue">无需求</span>
+                <span class="ex-id">XTS-EX-0035</span>
+              </div>
+              <div class="ex-title">项目未启用分布式软总线，DSoftBus 用例不纳入本产品验收</div>
+              <div class="ex-sum">本产品形态不要求分布式能力，相关用例失败不影响交付范围，按项目需求范围豁免。</div>
+              <div class="ex-meta">
+                <span class="mod">ActsDSoftBusTest</span><span class="sep">·</span><span>SNH-IC801</span><span class="sep">·</span><span>全版本</span>
+                <span class="ex-hits">命中 12 次</span>
+              </div>
+            </div>
+            <div class="ex-card">
+              <div class="ex-top">
+                <span class="badge warn">● 待复核</span>
+                <span class="badge warn">设备问题</span>
+                <span class="ex-id">XTS-EX-0027</span>
+              </div>
+              <div class="ex-title">实验室样机传感器校准值异常，待硬件确认</div>
+              <div class="ex-sum">样机传感器校准值超出范围导致用例失败，需硬件同事确认是否为实验室样机个体问题，复核后再更新状态。</div>
+              <div class="ex-meta">
+                <span class="mod">ActsSensorTest</span><span class="sep">·</span><span>SNH-IC801</span><span class="sep">·</span><span>样机 A07</span>
+                <span class="ex-hits">命中 3 次</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="detail-head">
+              <div class="detail-top">
+                <span class="badge ok">● 已生效</span>
+                <span class="badge warn">设备问题</span>
+                <span class="id">XTS-EX-0042 · 2026-12-28 更新</span>
+              </div>
+              <h2 class="detail-title">RK3588 板卡未装配摄像头模组，<br>Camera 用例不适用</h2>
+              <div class="detail-meta">
+                <span class="badge neutral">SNH-IC801</span>
+                <span class="badge neutral">SEHONOS 6.1.x</span>
+                <span class="badge cyan">命中 18 次</span>
+              </div>
+            </div>
+            <div class="detail-body">
+              <div class="section-label">为什么会失败</div>
+              <div class="reason-box">
+                <b>硬件能力缺失，不是软件缺陷。</b>该板卡硬件未装配摄像头与 ISP 模组，启动时 HDF camera 驱动初始化失败，导致 <span class="mono">ActsCameraTest</span> 下 8 条用例无法执行。当前产品不要求摄像头功能，无需修复或复测。
+              </div>
+
+              <div class="section-label">豁免结论</div>
+              <div class="reason-box" style="border-color:rgba(61,220,151,.22);background:var(--ok-tint);color:#d7f9e8">
+                分析报告中直接标注 <span class="badge ok" style="vertical-align:1px">已豁免</span>，并显示本条理由；不进入失败问题清单，也不触发复测。
+              </div>
+
+              <div class="detail-grid">
+                <div class="kv"><div class="k">适用产品</div><div class="v mono">SNH-IC801 · 深能鸿边缘网关</div></div>
+                <div class="kv"><div class="k">适用版本</div><div class="v mono">SEHONOS 6.1.0.04+</div></div>
+                <div class="kv"><div class="k">涉及模块</div><div class="v mono">ActsCameraTest · 8 条用例</div></div>
+                <div class="kv"><div class="k">维护人 / 复核</div><div class="v">硬件测试组 · 2027-03-28</div></div>
+              </div>
+
+              <div class="section-label">自动匹配规则</div>
+              <div class="rule-row">
+                <span class="code-chip">module == ActsCameraTest</span>
+                <span class="code-chip">message contains "HDF camera init failed"</span>
+              </div>
+              <div class="rule-row">
+                <span class="code-chip">optional: case startsWith ActsCamera_</span>
+                <span class="dim" style="font-size:9.5px">分析完成后自动匹配</span>
+              </div>
+
+              <div class="divider"></div>
+              <div class="section-label">最近命中</div>
+              <div class="hit-card">
+                <span class="dot green"></span>
+                <div class="txt">
+                  <div class="t1">2026-12-29 20:15 · 分析任务 #4821</div>
+                  <div class="t2">ActsCameraTest · ActsCamera_test_0100 等 8 条用例</div>
+                </div>
+                <span class="badge ok">已豁免 8</span>
+              </div>
+              <div class="detail-actions">
+                <span class="btn sm ghost">查看原始用例</span>
+                <span class="btn sm ghost">复制豁免说明</span>
+                <span class="btn sm ghost" style="margin-left:auto">编辑</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proto-note"><span>原型预览 · 数据为示例，接口契约已预留 <code>/api/knowledge/*</code></span><span>知识库 · XTS 豁免库</span></div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: FAQ ================= -->
+    <div class="view" id="view-faq">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <div class="crumbs">KNOWLEDGE / USAGE FAQ</div>
+            <h1>知识库</h1>
+            <p>收集大家在使用过程中遇到的问题与解决方法，快速找到排查路径。</p>
+          </div>
+          <div class="actions">
+            <span class="btn ghost">按分类查看</span>
+            <span class="btn primary">＋ 提交使用问题</span>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <a class="tab" href="?view=waivers"><span>XTS 豁免库</span><span class="count">128</span></a>
+          <a class="tab active" href="?view=faq"><span>使用问题</span><span class="count">46</span></a>
+        </div>
+
+        <div class="searchbar" style="margin-bottom:12px">
+          <div class="search-input"><span class="ico">⌕</span><input value="" placeholder="搜索：run.bat、xdevice 不可用、安装包损坏、双机并行、PASS 保护…" readonly></div>
+          <div class="select">分类 <b>全部</b><span class="caret">▾</span></div>
+          <div class="select">排序 <b>最有帮助</b><span class="caret">▾</span></div>
+        </div>
+
+        <div class="filter-chips">
+          <span class="filter-label">分类</span>
+          <span class="chipf active">全部 <span class="n">46</span></span>
+          <span class="chipf">安装 / 更新 <span class="n">8</span></span>
+          <span class="chipf">设备 / HDC <span class="n">9</span></span>
+          <span class="chipf">XTS 环境 <span class="n">11</span></span>
+          <span class="chipf">报告 / 合并 <span class="n">7</span></span>
+          <span class="chipf">常见报错 <span class="n">11</span></span>
+          <span class="result-meta">共 46 条 · 本周更新 5 条</span>
+        </div>
+
+        <div class="faq-layout">
+          <div class="faq-list">
+            <div class="faq-card open">
+              <div class="faq-q">
+                <span class="qmark">Q</span>
+                <span>运行了 run.bat，点「重新检测」还是提示 xdevice 不可用怎么办？</span>
+                <span class="faq-tags"><span class="badge cyan">XTS 环境</span><span class="badge neutral">xdevice</span></span>
+              </div>
+              <div class="faq-a">
+                先确认 <code>run.bat</code> 已经完整执行完成，并且它使用的 Python 能 <code>import xdevice</code>。路径包含 <code>&amp;</code> 或空格时，复制命令要带双引号；更新到 1.20.4+ 后点击重新检测会自动刷新检测缓存。
+              </div>
+              <div class="faq-steps">cd /d "E:\6_XTS_Packages&amp;Issues\ws_loong\acts"<br>run.bat<br><br>python -c "import xdevice, sys; print(sys.executable, xdevice.__file__)"</div>
+              <div class="faq-foot"><span>更新于 2026-12-29</span><span>·</span><span>被使用 86 次</span><span class="helpful"><span class="mini-btn">👍 有帮助 23</span><span class="mini-btn">复制链接</span></span></div>
+            </div>
+
+            <div class="faq-card">
+              <div class="faq-q">
+                <span class="qmark">Q</span>
+                <span>Windows 10 安装提示 “The setup files are corrupted” 是什么原因？</span>
+                <span class="faq-tags"><span class="badge blue">安装 / 更新</span></span>
+              </div>
+              <div class="faq-a">
+                通常是安装包下载不完整或复制过程中损坏。正常安装包约 32 MB，请核对文件大小和 SHA256 后重新下载；不要从聊天预览或压缩包预览窗口直接运行。
+              </div>
+              <div class="faq-foot"><span>更新于 2026-12-29</span><span>·</span><span>被使用 54 次</span><span class="helpful"><span class="mini-btn">👍 有帮助 15</span><span class="mini-btn">复制链接</span></span></div>
+            </div>
+
+            <div class="faq-card">
+              <div class="faq-q">
+                <span class="qmark">Q</span>
+                <span>设备已连接，但全量测试每个模块都空跑（total=-1 / report=NONE）？</span>
+                <span class="faq-tags"><span class="badge warn">常见报错</span><span class="badge neutral">xdevice</span></span>
+              </div>
+              <div class="faq-a">
+                说明执行脚本的 Python 环境里没有 xdevice。单文件 exe 需要设置 XTS_XDEVICE_PYTHON 指向安装了 xdevice 的 python.exe；修好后到「执行」页清除断点再重跑。
+              </div>
+              <div class="faq-foot"><span>更新于 2026-12-28</span><span>·</span><span>被使用 71 次</span><span class="helpful"><span class="mini-btn">👍 有帮助 19</span><span class="mini-btn">复制链接</span></span></div>
+            </div>
+
+            <div class="faq-card">
+              <div class="faq-q">
+                <span class="qmark">Q</span>
+                <span>复测后发现了新的 FAIL，为什么总报告里还是 PASS？</span>
+                <span class="faq-tags"><span class="badge purple">报告 / 合并</span></span>
+              </div>
+              <div class="faq-a">
+                这是 PASS 保护策略：同一用例之前已经 PASS，后续复跑偶发 FAIL 不会覆盖 PASS，并会记录到 PASS 保护清单中，避免环境波动把稳定通过打成失败。
+              </div>
+              <div class="faq-foot"><span>更新于 2026-12-27</span><span>·</span><span>被使用 48 次</span><span class="helpful"><span class="mini-btn">👍 有帮助 12</span><span class="mini-btn">复制链接</span></span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="submit-box">
+              <h3>没找到你的问题？</h3>
+              <p>把遇到的现象、报错日志或截图提交上来，整理后会被收录到使用问题库。</p>
+              <div class="actions"><span class="btn primary sm">提交使用问题</span><span class="btn ghost sm">查看贡献说明</span></div>
+            </div>
+            <div class="card side-card">
+              <div class="card-head"><span class="card-title">热门标签</span><span class="dim" style="font-size:9.5px">按使用频次</span></div>
+              <div class="card-body">
+                <div class="tag-cloud">
+                  <span class="tag hot">xdevice 不可用</span><span class="tag hot">run.bat</span><span class="tag">安装包损坏</span><span class="tag">HDC</span><span class="tag hot">全量测试</span><span class="tag">报告合并</span><span class="tag">双机并行</span><span class="tag">OTA 更新</span><span class="tag">Windows 10</span><span class="tag">PASS 保护</span>
+                </div>
+              </div>
+            </div>
+            <div class="card side-card">
+              <div class="card-head"><span class="card-title">最近更新</span><span class="dim" style="font-size:9.5px">本周</span></div>
+              <div class="card-body">
+                <div class="recent-row"><div><div class="r-title">运行了 run.bat，点「重新检测」还是提示 xdevice 不可用怎么办？</div><div class="r-meta">12-29 · 环境 / xdevice</div></div></div>
+                <div class="recent-row"><div><div class="r-title">Windows 10 安装提示 setup files are corrupted</div><div class="r-meta">12-29 · 安装 / 更新</div></div></div>
+                <div class="recent-row"><div><div class="r-title">如何把内网 10.71.1.61 作为 OTA 更新源？</div><div class="r-meta">12-29 · OTA</div></div></div>
+                <div class="recent-row"><div><div class="r-title">双机并行时为什么必须选择同一产品？</div><div class="r-meta">12-28 · 多产品</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proto-note"><span>原型预览 · 数据为示例，接口契约已预留 <code>/api/knowledge/faq</code></span><span>知识库 · 使用问题</span></div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: ANALYSIS INTEGRATION ================= -->
+    <div class="view" id="view-analysis">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <div class="crumbs">ANALYZE / KNOWLEDGE MATCH</div>
+            <h1>分析</h1>
+            <p>分析失败 / 阻塞 / 不可用用例，并与知识库豁免规则自动匹配。</p>
+          </div>
+          <div class="actions">
+            <span class="btn ghost">打开完整知识库 →</span>
+            <span class="btn ghost">重新匹配豁免</span>
+          </div>
+        </div>
+
+        <div class="analysis-top">
+          <div class="left"><span class="dot green"></span><b>已自动匹配 8 条已豁免用例</b><span>·</span><span>其余 308 条失败待分析</span><span>·</span><span>规则来源：知识库 / XTS 豁免库</span></div>
+          <div class="actions"><span class="badge ok">已豁免 8</span><span class="badge warn">待处理 308</span></div>
+        </div>
+
+        <div class="analysis-layout">
+          <div>
+            <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px">
+              <div class="stat"><div class="k">当前问题用例</div><div class="v">316<small>条</small></div><div class="s">来自 2026-12-29 总报告</div></div>
+              <div class="stat green"><div class="k">已命中豁免</div><div class="v">8<small>条</small></div><div class="s">覆盖 1 个豁免规则</div></div>
+              <div class="stat yellow"><div class="k">待处理</div><div class="v">308<small>条</small></div><div class="s">建议按模块排查</div></div>
+            </div>
+            <div class="tbl-wrap">
+              <div class="card-head"><span class="card-title" style="font-size:12px">失败用例</span><span class="dim" style="font-size:10px">共 316 条 · 筛选：全部</span></div>
+              <table class="tbl">
+                <thead><tr><th style="width:74px">状态</th><th style="width:140px">模块</th><th>用例</th><th>信息</th><th style="width:92px">知识库</th></tr></thead>
+                <tbody>
+                  <tr class="selected row-hl"><td><span class="badge red">Failed</span></td><td class="mono" style="font-size:10px">ActsCameraTest</td><td class="case-name">ActsCamera_test_0100</td><td><div class="trace">HDF camera init failed: device not found</div></td><td><span class="match-badge hit">✓ 已豁免</span></td></tr>
+                  <tr><td><span class="badge red">Failed</span></td><td class="mono" style="font-size:10px">ActsCameraTest</td><td class="case-name">ActsCamera_test_0101</td><td><div class="trace">HDF camera init failed: device not found</div></td><td><span class="match-badge hit">✓ 已豁免</span></td></tr>
+                  <tr><td><span class="badge red">Failed</span></td><td class="mono" style="font-size:10px">ActsWifiTest</td><td class="case-name">ActsWifiTest_001</td><td><div class="trace">assertEqual: expected true, got false</div></td><td><span class="match-badge miss">未匹配</span></td></tr>
+                  <tr><td><span class="badge warn">Blocked</span></td><td class="mono" style="font-size:10px">ActsNfcTest</td><td class="case-name">ActsNfc_NDEF_0100</td><td><div class="trace">NAPI not supported</div></td><td><span class="match-badge miss">未匹配</span></td></tr>
+                  <tr><td><span class="badge red">Failed</span></td><td class="mono" style="font-size:10px">ActsAbilityTest</td><td class="case-name">ActsAbility_0120</td><td><div class="trace">bundle install timeout</div></td><td><span class="match-badge miss">未匹配</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="drawer">
+            <div class="drawer-head">
+              <div class="detail-top">
+                <span class="badge ok">✓ 已命中豁免</span>
+                <span class="badge warn">设备问题</span>
+                <span class="id">XTS-EX-0042</span>
+              </div>
+              <h2 class="detail-title" style="font-size:14px">RK3588 板卡未装配摄像头模组，Camera 用例不适用</h2>
+              <div class="detail-meta"><span class="badge neutral">SNH-IC801</span><span class="badge neutral">SEHONOS 6.1.x</span></div>
+            </div>
+            <div class="drawer-body">
+              <div class="mini-fail">
+                <div class="lbl">当前失败用例</div>
+                <div class="case">ActsCameraTest · ActsCamera_test_0100</div>
+                <div class="msg">HDF camera init failed: device not found</div>
+              </div>
+              <div class="section-label">豁免说明</div>
+              <div class="reason-box" style="margin-bottom:9px">
+                <b>硬件能力缺失，不是软件缺陷。</b>该板卡未装配摄像头与 ISP 模组，HDF 驱动初始化失败，相关用例不要求通过，无需修复或复测。
+              </div>
+              <div class="section-label">匹配依据</div>
+              <div class="rule-row" style="margin-bottom:9px">
+                <span class="code-chip">module == ActsCameraTest</span>
+                <span class="code-chip">message contains "HDF camera init failed"</span>
+              </div>
+              <div class="detail-actions">
+                <span class="btn sm primary">在知识库中查看</span>
+                <span class="btn sm ghost">复制说明</span>
+                <span class="btn sm ghost">标记误匹配</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proto-note"><span>原型预览 · 分析结果与知识库联动的界面示意</span><span>分析 · 命中豁免</span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const view = new URLSearchParams(location.search).get('view') || 'waivers';
+  const ids = ['waivers', 'faq', 'analysis'];
+  ids.forEach(id => {
+    document.getElementById('view-' + id).classList.toggle('active', id === view);
+  });
+</script>
+</body>
+</html>
