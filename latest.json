@@ -1,11 +1,11 @@
 {
-  "version": "1.20.4",
-  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.4/XTS_SplitTool_Setup_v1.20.4.exe",
+  "version": "1.20.5",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.5/XTS_SplitTool_Setup_v1.20.5.exe",
   "urls": [
-    "http://10.71.1.61/XTS_SplitTool_Setup_v1.20.4.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.4/XTS_SplitTool_Setup_v1.20.4.exe"
+    "http://10.71.1.61/XTS_SplitTool_Setup_v1.20.5.exe",
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.5/XTS_SplitTool_Setup_v1.20.5.exe"
   ],
-  "sha256": "9fd6a7cbf95b6a6d51cd80b6704a28bc869e3d3531a9dab7e958d3814da253ad",
-  "notes": "1.20.4：修复已打开控制台时执行官方 run.bat 安装 xdevice 后点「重新检测」仍显示不可用、需要重启才能识别的问题；重新检测会刷新检测缓存并重新查找可 import xdevice 的 Python，同时扩展 Windows Python 探测（where python / py -0p）。",
+  "sha256": "af0f3f597e01b15c9cdeeff45daa5c51512a0fb1af976258e8ca39d84abf87f9",
+  "notes": "1.20.5：修复环境检查里复制出来的 run.bat 命令在路径包含 & 或空格时无法进入正确目录的问题，自动给路径加引号；并提示首次运行 run.bat 需等初始化完成后再点重新检测。",
   "mandatory": false
 }
