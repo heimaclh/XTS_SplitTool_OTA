@@ -6,14 +6,17 @@ XTS SplitTool 的官方更新源。这里只提供 OTA 清单和安装包，不�
 
 - 版本：`1.20.3`
 - 发布日期：`2026-12-29`
-- 安装包：[下载 XTS_SplitTool_Setup_v1.20.3.exe](https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.3/XTS_SplitTool_Setup_v1.20.3.exe)
+- 安装包：[下载 XTS_SplitTool_Setup_v1.20.3.exe](http://10.71.1.61/XTS_SplitTool_Setup_v1.20.3.exe)
 - 更新说明：见 [CHANGELOG.md](CHANGELOG.md)
+- 备用下载：[GitHub Release](https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.3/XTS_SplitTool_Setup_v1.20.3.exe)
 
 ## 客户端更新源
 
 ```text
-https://heimaclh.github.io/XTS_SplitTool_OTA/latest.json
+http://10.71.1.61/latest.json
 ```
+
+GitHub Pages 备用清单：`https://heimaclh.github.io/XTS_SplitTool_OTA/latest.json`
 
 ## 说明
 
