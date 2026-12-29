@@ -1,11 +1,11 @@
 {
-  "version": "1.20.3",
-  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.3/XTS_SplitTool_Setup_v1.20.3.exe",
+  "version": "1.20.4",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.4/XTS_SplitTool_Setup_v1.20.4.exe",
   "urls": [
-    "http://10.71.1.61/XTS_SplitTool_Setup_v1.20.3.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.3/XTS_SplitTool_Setup_v1.20.3.exe"
+    "http://10.71.1.61/XTS_SplitTool_Setup_v1.20.4.exe",
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.4/XTS_SplitTool_Setup_v1.20.4.exe"
   ],
-  "sha256": "2dd5135b269dea34f28e746bc92dec40294c82887abcb38bbf04da7927b834ab",
-  "notes": "1.20.3：默认 OTA 更新源切换到公司内网 http://10.71.1.61/latest.json，后续检查和安装包下载优先走内网服务器，GitHub 保留备用；发布脚本同步更新内网 OTA 清单和安装包。",
+  "sha256": "9fd6a7cbf95b6a6d51cd80b6704a28bc869e3d3531a9dab7e958d3814da253ad",
+  "notes": "1.20.4：修复已打开控制台时执行官方 run.bat 安装 xdevice 后点「重新检测」仍显示不可用、需要重启才能识别的问题；重新检测会刷新检测缓存并重新查找可 import xdevice 的 Python，同时扩展 Windows Python 探测（where python / py -0p）。",
   "mandatory": false
 }
