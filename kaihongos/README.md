@@ -6,7 +6,7 @@ KaihongOS（OpenHarmony API 23）原生 HAP 的更新源目录。
 
 - 版本：`1.17.4`（`versionCode 1170004`）
 - 发布日期：`2026-12-30`
-- 安装包：`XTS_SplitTool_KaihongOS_v1.17.4.hap`（55,087,380 字节，SHA-256 `da058330061937348c9bae69259bc787c71015160091209cfdfc52732d0bfc52`）
+- 安装包：`XTS_SplitTool_KaihongOS_v1.17.4.hap`（55,087,373 字节，SHA-256 `f8288092c30a65a3a184c65b8f231355fabe182db0bd58a7489c8a70040624c5`）
 - 默认客户端清单（内网）：`http://10.71.1.61/kaihongos/latest.json`
 - GitHub Pages 备用：`https://heimaclh.github.io/XTS_SplitTool_OTA/kaihongos/latest.json`
 - GitHub Raw 备用：`https://raw.githubusercontent.com/heimaclh/XTS_SplitTool_OTA/main/kaihongos/latest.json`
