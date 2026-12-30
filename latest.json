@@ -1,11 +1,11 @@
 {
-  "version": "1.20.5",
-  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.5/XTS_SplitTool_Setup_v1.20.5.exe",
+  "version": "1.21.0",
+  "url": "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.21.0/XTS_SplitTool_Setup_v1.21.0.exe",
   "urls": [
-    "http://10.71.1.61/XTS_SplitTool_Setup_v1.20.5.exe",
-    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.20.5/XTS_SplitTool_Setup_v1.20.5.exe"
+    "http://10.71.1.61/XTS_SplitTool_Setup_v1.21.0.exe",
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/v1.21.0/XTS_SplitTool_Setup_v1.21.0.exe"
   ],
-  "sha256": "af0f3f597e01b15c9cdeeff45daa5c51512a0fb1af976258e8ca39d84abf87f9",
-  "notes": "1.20.5：修复环境检查里复制出来的 run.bat 命令在路径包含 & 或空格时无法进入正确目录的问题，自动给路径加引号；并提示首次运行 run.bat 需等初始化完成后再点重新检测。",
+  "sha256": "fa091c26f8a4b2654a19d4fbe805eb69eac4a7c16c0830efd786f679f1d30a8f",
+  "notes": "1.21.0：新增匿名日活统计（仅随机安装 ID、应用版本、系统版本，含 Windows 11 / Windows 10 / KaihongOS 识别），更新版本沿用同一安装 ID 且同一天不重复计日活；后台上报不影响应用使用，可用 XTS_TELEMETRY=0 关闭。内网 10.71.1.61 新增使用概览页。",
   "mandatory": false
 }
