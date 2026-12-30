@@ -1,17 +1,26 @@
 {
   "product": "XTS_SplitTool-KaihongOS",
-  "versionName": "1.15.0",
-  "versionCode": 1150001,
-  "publishedAt": "2026-12-22",
-  "url": "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap?ref=main",
+  "version": "1.17.4",
+  "versionName": "1.17.4",
+  "versionCode": 1170004,
+  "publishedAt": "2026-12-30",
+  "url": "http://10.71.1.61/kaihongos/XTS_SplitTool_KaihongOS_v1.17.4.hap",
   "urls": [
-    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap?ref=main",
-    "https://raw.githubusercontent.com/heimaclh/XTS_SplitTool_OTA/main/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap",
-    "https://heimaclh.github.io/XTS_SplitTool_OTA/kaihongos/XTS_SplitTool_KaihongOS_v1.15.0.hap"
+    "http://10.71.1.61/kaihongos/XTS_SplitTool_KaihongOS_v1.17.4.hap",
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/kaihongos-v1.17.4/XTS_SplitTool_KaihongOS_v1.17.4.hap",
+    "https://heimaclh.github.io/XTS_SplitTool_OTA/kaihongos/XTS_SplitTool_KaihongOS_v1.17.4.hap",
+    "https://raw.githubusercontent.com/heimaclh/XTS_SplitTool_OTA/main/kaihongos/XTS_SplitTool_KaihongOS_v1.17.4.hap",
+    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/kaihongos/XTS_SplitTool_KaihongOS_v1.17.4.hap?ref=main"
   ],
-  "sha256": "40c807a6bc52a804a99262450f5a7c3973e5906ed93c5e7487e33c2680c6e6bb",
-  "size": 49952811,
-  "notes": "KaihongOS 原生 ArkUI 1.15.0（build 1150001）：按原版网页重做原生前端（侧栏/深海浅色纸感三主题/首轮使用方式/环境向导/一键全流程/全部流程页面）；首页/环境向导/收集页空报告隔离目录补充目录浏览 PathPicker；全量测试最小集详情补充 PCS 列/测试套件列/来源工作簿/文档目录；收集页结果根表格补充阻塞列与报告时间戳；分析页结果分布环形图/模块问题Top16图表/suite筛选/耗时列；PCS 选项由 /api/pcs/options 动态加载；任务列表步骤进度/开始时间/删除记录；危险操作确认弹窗；拆测剪贴板复制/候选选择/导入 XML；报告浏览每条报告 suites/失败/阻塞统计；OTA What's New 弹窗；应用自主 HDC 验证 HATS 最小集 167 模块/1573 用例（1530 passed / 28 failed / 15 ignored）；双 ABI x86_64+arm64-v8a 统一 HAP；仅 ohos.permission.INTERNET。",
+  "mirrors": [
+    "https://github.com/heimaclh/XTS_SplitTool_OTA/releases/download/kaihongos-v1.17.4/XTS_SplitTool_KaihongOS_v1.17.4.hap",
+    "https://heimaclh.github.io/XTS_SplitTool_OTA/kaihongos/XTS_SplitTool_KaihongOS_v1.17.4.hap",
+    "https://raw.githubusercontent.com/heimaclh/XTS_SplitTool_OTA/main/kaihongos/XTS_SplitTool_KaihongOS_v1.17.4.hap",
+    "https://api.gitcode.com/api/v5/repos/m0_74311562/XTS_SplitTool_OTA/raw/kaihongos/XTS_SplitTool_KaihongOS_v1.17.4.hap?ref=main"
+  ],
+  "sha256": "da058330061937348c9bae69259bc787c71015160091209cfdfc52732d0bfc52",
+  "size": 55087380,
+  "notes": "1.17.4：【新增】OTA 检查更新改为打开页面自动检查，与 Windows 控制台体验对齐；支持当前/最新版本对比卡片、更新说明与“检查→下载→校验→保存安装”步骤条。；【新增】OTA 下载改为流式写盘并实时显示下载百分比、已下载/总大小；下载源限流(429)、403/404、超时或持续低于 64KB/s 时自动切换备用源。；【新增】OTA 检查支持 5 分钟缓存与失败时回退上次结果，支持清单 `urls`/`mirrors` 多源与相对地址解析，并提供 429 友好提示。；【调整】默认 OTA 更新源切换为公司内网 `http://10.71.1.61/kaihongos/latest.json`，依次回退 GitHub Pages、GitHub Raw 与 GitCode。；【调整】发布当前版本 1.17.4 至内网 OTA、GitHub 与 GitCode 清单，不再停留在 1.15.0。；【调整】升级后 What's New 按上次运行版本汇总跨版本更新说明，关闭后持久化确认状态。；【版本说明】上游同步基线：Windows XTS_SplitTool v1.21.0（仅作同步记录，不作为本应用版本号）。；【版本说明】本版本内嵌后端、脚本与原生界面均使用 KaihongOS 独立版本号 1.17.4。；【版本说明】KaihongOS 普通签名 HAP 不申请系统级安装权限，无法像 Windows 一样静默覆盖安装；下载校验后保存安装包并通过系统/应用市场升级。。",
   "mandatory": false,
   "minApiVersion": 23,
   "platforms": [
